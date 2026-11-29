@@ -1,6 +1,7 @@
 import React from 'react';
 import { Lesson } from './types';
 import { InlineMath, MathBlock } from '../components/MathText';
+import { MathHint } from '../components/MathHint';
 import { LinearHypothesisPlot } from '../components/diagrams/LinearHypothesisPlot';
 import {
   CostFunctionSyncedPlot,
@@ -58,10 +59,38 @@ export const part2Lessons: Lesson[] = [
             <strong>پارامترها (Parameters: <InlineMath math="\theta_0, \theta_1" />):</strong> اعدادی هستند که الگوریتم یادگیری باید آن‌ها را تنظیم کند تا بهترین خط را پیدا کند.
           </li>
           <li>
-            <strong>عرض از مبدأ (Intercept: <InlineMath math="\theta_0" />):</strong> مقدار پیش‌بینی مدل وقتی <InlineMath math="x = 0" /> است. تغییر <InlineMath math="\theta_0" /> کل خط را به صورت موازی به بالا یا پایین جابه‌جا می‌کند.
+            <strong>
+              <MathHint
+                title="عرض از مبدأ در معادله خط"
+                explanation={
+                  <>
+                    نقطه‌ای که خط محور عمودی <InlineMath math="y" /> را قطع می‌کند (مقدار خروجی به ازای <InlineMath math="x=0" />).
+                  </>
+                }
+                mathTopicId="math-algebra-lines"
+                mathTopicLabel="معادله خط، شیب و عرض از مبدأ"
+              >
+                عرض از مبدأ (Intercept: <InlineMath math="\theta_0" />)
+              </MathHint>
+              :
+            </strong> مقدار پیش‌بینی مدل وقتی <InlineMath math="x = 0" /> است. تغییر <InlineMath math="\theta_0" /> کل خط را به صورت موازی به بالا یا پایین جابه‌جا می‌کند.
           </li>
           <li>
-            <strong>شیب خط (Slope: <InlineMath math="\theta_1" />):</strong> نشان می‌دهد به ازای هر ۱ واحد افزایش در <InlineMath math="x" />، مقدار خروجی <InlineMath math="h_\theta(x)" /> چقدر تغییر می‌کند. تغییر <InlineMath math="\theta_1" /> زاویه یا شیب خط را می‌چرخاند.
+            <strong>
+              <MathHint
+                title="شیب خط در دستگاه مختصات"
+                explanation={
+                  <>
+                    نسبت تغییر عمودی به تغییر افقی (<InlineMath math="\frac{\Delta y}{\Delta x}" />). نشان می‌دهد به ازای ۱ واحد حرکت روی محور <InlineMath math="x" />، خط چقدر بالا یا پایین می‌رود.
+                  </>
+                }
+                mathTopicId="math-algebra-lines"
+                mathTopicLabel="معادله خط، شیب و عرض از مبدأ"
+              >
+                شیب خط (Slope: <InlineMath math="\theta_1" />)
+              </MathHint>
+              :
+            </strong> نشان می‌دهد به ازای هر ۱ واحد افزایش در <InlineMath math="x" />، مقدار خروجی <InlineMath math="h_\theta(x)" /> چقدر تغییر می‌کند. تغییر <InlineMath math="\theta_1" /> زاویه یا شیب خط را می‌چرخاند.
           </li>
         </ul>
 
@@ -120,7 +149,22 @@ export const part2Lessons: Lesson[] = [
             <strong>چرا خطا به توان دو می‌رسد؟</strong> دو دلیل مهم دارد: اول اینکه اگر خطاهای مثبت (پیش‌بینی بالاتر از واقعیت) و منفی (پیش‌بینی پایین‌تر از واقعیت) را با هم جمع کنیم، همدیگر را خنثی می‌کنند و ممکن است یک خط افتضاح جمع خطای صفر بدهد! توان دو همه خطاها را نامنفی می‌کند. دوم اینکه خطاهای بزرگ را به شدت جریمه می‌کند (خطای ۴، ۱۶ برابر خطای ۱ نیست بلکه ۱۶ واحد جریمه دارد، در حالی که خطای ۱ فقط ۱ واحد است) و علاوه بر این، تابع توان دو در همه جا هموار و مشتق‌پذیر است (برخلاف قدر مطلق که در نقطه صفر گوشه تیز دارد).
           </li>
           <li>
-            <strong>چرا خطاها با نماد <InlineMath math="\sum" /> جمع می‌شوند؟</strong> تا عملکرد مدل روی تمام <InlineMath math="m" /> نمونه موجود را به صورت یکجا بسنجیم، نه فقط روی یک نقطه خاص.
+            <strong>
+              چرا خطاها با نماد{' '}
+              <MathHint
+                title="نماد جمع سیگما (Σ)"
+                explanation={
+                  <>
+                    علامت <InlineMath math="\sum_{i=1}^m a_i" /> یعنی از نمونه ۱ تا نمونه <InlineMath math="m" /> همه مقادیر را با هم جمع کن.
+                  </>
+                }
+                mathTopicId="math-sigma-product"
+                mathTopicLabel="نماد سیگما (Σ) و میانگین"
+              >
+                <InlineMath math="\sum" />
+              </MathHint>{' '}
+              جمع می‌شوند؟
+            </strong> تا عملکرد مدل روی تمام <InlineMath math="m" /> نمونه موجود را به صورت یکجا بسنجیم، نه فقط روی یک نقطه خاص.
           </li>
           <li>
             <strong>چرا بر تعداد نمونه‌ها (<InlineMath math="m" />) تقسیم می‌کنیم؟</strong> تا <strong>میانگین مربعات خطا (MSE)</strong> به دست آید؛ بدون تقسیم بر <InlineMath math="m" />، یک دیتاست با ۱۰۰۰ داده همیشه هزینه بزرگ‌تری از یک دیتاست ۱۰ تایی داشت، حتی اگر مدل دقیق‌تر بود.
@@ -131,7 +175,7 @@ export const part2Lessons: Lesson[] = [
         </ul>
 
         <h2 className="text-xl font-bold text-stone-900 pt-4">
-          مثال عددی حل‌شده روی داده‌های (1,1)، (2,2) و (3,3)
+          مثال عددی حل‌شده روی سه نقطه داده
         </h2>
         <p>
           فرض کنید فقط <InlineMath math="m = 3" /> نقطه داده داریم: <InlineMath math="(1,1), (2,2), (3,3)" />. بیایید برای دو خط مختلف مقدار تابع هزینه <InlineMath math="J(\theta_0, \theta_1)" /> را حساب کنیم:
@@ -202,7 +246,17 @@ export const part2Lessons: Lesson[] = [
         </p>
         <ul className="list-disc pr-6 space-y-2.5">
           <li>
-            <strong>مشتق (Derivative) و شیب خط مماس:</strong> مشتق یک تابع تک‌متغیره در هر نقطه یعنی «شیب خط مماس» بر منحنی در آن نقطه. اگر شیب خط مماس <em>مثبت</em> باشد، یعنی با افزایش <InlineMath math="\theta" /> هزینه بالا می‌رود (پس برای پایین آمدن باید <InlineMath math="\theta" /> را کم کنیم). اگر شیب <em>منفی</em> باشد، یعنی هزینه به سمت راست در حال سقوط است (پس باید <InlineMath math="\theta" /> را زیاد کنیم). در نقطه کمینه، خط مماس کاملاً افقی است و <strong>مشتق برابر صفر</strong> است.
+            <strong>
+              <MathHint
+                title="مفهوم پایه مشتق"
+                explanation="مشتق یک تابع در هر نقطه برابر شیب خط مماس بر نمودار در همان نقطه است و نشان می‌دهد تابع در حال افزایش است یا کاهش."
+                mathTopicId="math-calculus-derivatives"
+                mathTopicLabel="مشتق، مشتق جزئی و قاعده زنجیره‌ای"
+              >
+                مشتق (Derivative) و شیب خط مماس
+              </MathHint>
+              :
+            </strong> مشتق یک تابع تک‌متغیره در هر نقطه یعنی «شیب خط مماس» بر منحنی در آن نقطه. اگر شیب خط مماس <em>مثبت</em> باشد، یعنی با افزایش <InlineMath math="\theta" /> هزینه بالا می‌رود (پس برای پایین آمدن باید <InlineMath math="\theta" /> را کم کنیم). اگر شیب <em>منفی</em> باشد، یعنی هزینه به سمت راست در حال سقوط است (پس باید <InlineMath math="\theta" /> را زیاد کنیم). در نقطه کمینه، خط مماس کاملاً افقی است و <strong>مشتق برابر صفر</strong> است.
           </li>
           <li>
             <strong>مشتق جزئی (Partial Derivative):</strong> وقتی تابع هزینه به چند پارامتر مثل <InlineMath math="\theta_0" /> و <InlineMath math="\theta_1" /> وابسته است، برای فهمیدن شیب در جهت فقط <InlineMath math="\theta_1" />، بقیه پارامترها (<InlineMath math="\theta_0" />) را موقتاً عدد ثابت فرض می‌کنیم و نسبت به <InlineMath math="\theta_1" /> مشتق می‌گیریم؛ این را با نماد <InlineMath math="\frac{\partial J}{\partial \theta_1}" /> می‌نویسیم.
@@ -211,7 +265,21 @@ export const part2Lessons: Lesson[] = [
             <strong>گرادیان (Gradient):</strong> برداری متشکل از تمام مشتق‌های جزئی تابع هزینه نسبت به هرکدام از پارامترها (<InlineMath math="\nabla J(\theta)" />). گرادیان همیشه جهت تندترین صعود (بالا رفتن) را نشان می‌دهد؛ پس حرکت در خلاف جهت آن (<InlineMath math="-\nabla J(\theta)" />)، جهت تندترین فرود است!
           </li>
           <li>
-            <strong>قاعده زنجیره‌ای (Chain Rule):</strong> وقتی یک تابع درون تابع دیگری قرار دارد، مثل <InlineMath math="f(g(\theta)) = (g(\theta))^2" />، مشتق آن برابر است با مشتق لایه بیرونی ضربدر مشتق لایه درونی: <InlineMath math="2 \cdot g(\theta) \cdot g'(\theta)" />.
+            <strong>
+              <MathHint
+                title="قاعده زنجیره‌ای در مشتق‌گیری"
+                explanation={
+                  <>
+                    برای مشتق گرفتن از تابع تو در تو مثل <InlineMath math="(g(\theta))^2" />، ابتدا مشتق توان بیرونی (<InlineMath math="2g(\theta)" />) را می‌گیریم و سپس در مشتق داخل پرانتز (<InlineMath math="g'(\theta)" />) ضرب می‌کنیم.
+                  </>
+                }
+                mathTopicId="math-calculus-derivatives"
+                mathTopicLabel="مشتق، مشتق جزئی و قاعده زنجیره‌ای"
+              >
+                قاعده زنجیره‌ای (Chain Rule)
+              </MathHint>
+              :
+            </strong> وقتی یک تابع درون تابع دیگری قرار دارد، مثل <InlineMath math="f(g(\theta)) = (g(\theta))^2" />، مشتق آن برابر است با مشتق لایه بیرونی ضربدر مشتق لایه درونی: <InlineMath math="2 \cdot g(\theta) \cdot g'(\theta)" />.
           </li>
         </ul>
 

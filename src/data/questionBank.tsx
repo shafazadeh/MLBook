@@ -200,10 +200,10 @@ export const QUESTION_BANK: QuestionItem[] = [
       </span>
     ),
     options: [
-      <span key="o0" dir="ltr" className="font-mono">θ₁ = 0.6 , J = 0.48</span>,
-      <span key="o1" dir="ltr" className="font-mono">θ₁ = -0.6 , J = 7.68</span>,
-      <span key="o2" dir="ltr" className="font-mono">θ₁ = 0.3 , J = 1.47</span>,
-      <span key="o3" dir="ltr" className="font-mono">θ₁ = 1.0 , J = 0.00</span>,
+      <InlineMath key="o0" math="\theta_1 = 0.6, \quad J = 0.48" />,
+      <InlineMath key="o1" math="\theta_1 = -0.6, \quad J = 7.68" />,
+      <InlineMath key="o2" math="\theta_1 = 0.3, \quad J = 1.47" />,
+      <InlineMath key="o3" math="\theta_1 = 1.0, \quad J = 0.00" />,
     ],
     correctIndex: 0,
     solution: (
@@ -338,10 +338,10 @@ export const QUESTION_BANK: QuestionItem[] = [
       </span>
     ),
     options: [
-      <span key="o0" dir="ltr" className="font-mono">x₀ = 0 , h(x) = 2</span>,
-      <span key="o1" dir="ltr" className="font-mono">x₀ = 1 , h(x) = 4</span>,
-      <span key="o2" dir="ltr" className="font-mono">x₀ = 1 , h(x) = 10</span>,
-      <span key="o3" dir="ltr" className="font-mono">x₀ = 2 , h(x) = 6</span>,
+      <InlineMath key="o0" math="x_0 = 0, \quad h(x) = 2" />,
+      <InlineMath key="o1" math="x_0 = 1, \quad h(x) = 4" />,
+      <InlineMath key="o2" math="x_0 = 1, \quad h(x) = 10" />,
+      <InlineMath key="o3" math="x_0 = 2, \quad h(x) = 6" />,
     ],
     correctIndex: 1,
     solution: (
@@ -351,7 +351,10 @@ export const QUESTION_BANK: QuestionItem[] = [
             ۱) قانون ثابت هم‌ارزی برداری: همیشه <InlineMath math="x_0 = 1" /> قرار می‌دهیم تا <InlineMath math="\theta_0 x_0 = \theta_0" /> باقی بماند.
           </div>
           <div>
-            ۲) فرمول ضرب داخلی برداری: <InlineMath math="h_\theta(x) = \theta^T x = \theta_0 x_0 + \theta_1 x_1 + \theta_2 x_2" />
+            ۲) فرمول ضرب داخلی برداری:
+            <div dir="ltr" className="text-center py-1">
+              <InlineMath math="h_\theta(x) = \theta^T x = \theta_0 x_0 + \theta_1 x_1 + \theta_2 x_2" />
+            </div>
           </div>
         </KeyFormulaBox>
         <p>
@@ -421,10 +424,10 @@ export const QUESTION_BANK: QuestionItem[] = [
       </span>
     ),
     options: [
-      <span key="o0" dir="ltr" className="font-mono">θ₀ = 2 , θ₁ = 1</span>,
-      <span key="o1" dir="ltr" className="font-mono">θ₀ = 1 , θ₁ = 2</span>,
-      <span key="o2" dir="ltr" className="font-mono">θ₀ = 1 , θ₁ = 1</span>,
-      <span key="o3" dir="ltr" className="font-mono">θ₀ = 0 , θ₁ = 2.5</span>,
+      <InlineMath key="o0" math="\theta_0 = 2, \quad \theta_1 = 1" />,
+      <InlineMath key="o1" math="\theta_0 = 1, \quad \theta_1 = 2" />,
+      <InlineMath key="o2" math="\theta_0 = 1, \quad \theta_1 = 1" />,
+      <InlineMath key="o3" math="\theta_0 = 0, \quad \theta_1 = 2.5" />,
     ],
     correctIndex: 1,
     solution: (

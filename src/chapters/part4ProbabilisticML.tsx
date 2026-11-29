@@ -1,6 +1,7 @@
 import React from 'react';
 import { Lesson } from './types';
 import { InlineMath, MathBlock } from '../components/MathText';
+import { MathHint } from '../components/MathHint';
 import { LikelihoodCoinPlot } from '../components/diagrams/LikelihoodCoinPlot';
 import {
   GaussianDistPlot,
@@ -17,21 +18,21 @@ export const part4Lessons: Lesson[] = [
     content: () => (
       <div className="space-y-6 text-stone-800 leading-8">
         <p>
-          در فصل ۵، تابع هزینه مربعات خطا را به صورت شهودی تعریف کردیم: گفتیم «بیایید خطاها را به توان دو برسانیم چون کار می‌کند!» اما آیا انتخاب توان دو فقط یک سلیقه تصادفی بود، یا یک دلیل عمیق آماری پشت آن پنهان است؟ برای فهمیدن پاسخ این سؤال، باید سه فصل آخر را با نگاهی آرام و از پایه به دنیای احتمال و آمار اختصاص دهیم.
+          در درس‌های اول، تابع هزینه مربعات خطا را به صورت شهودی تعریف کردیم: گفتیم «بیایید خطاها را به توان دو برسانیم چون علامت منفی را حذف می‌کند و خطاهای بزرگ را بیشتر جریمه می‌کند!» اما آیا انتخاب توان دو فقط یک سلیقه ریاضی بود، یا یک دلیل عمیق آماری پشت آن پنهان است؟ برای فهمیدن پاسخ این سؤال، باید سه درس آخر را با نگاهی آرام و از پایه به دنیای احتمال و آمار اختصاص دهیم.
         </p>
 
         <h2 className="text-xl font-bold text-stone-900 pt-4">
-          مفاهیم پایه: احتمال، استقلال و علامت حاصل‌ضرب (<InlineMath math="\prod" />)
+          مفاهیم پایه: احتمال، استقلال و علامت حاصل‌ضرب
         </h2>
         <ul className="list-disc pr-6 space-y-2.5">
           <li>
-            <strong>احتمال (Probability):</strong> عددی بین <InlineMath math="0" /> تا <InlineMath math="1" /> که شانس رخ دادن یک اتفاق تصادفی را نشان می‌دهد. اگر یک سکه سالم داشته باشیم، احتمال شیر آمدن <InlineMath math="0.5" /> و احتمال خط آمدن <InlineMath math="1 - 0.5 = 0.5" /> است.
+            <strong>احتمال (Probability):</strong> عددی بین <InlineMath math="0" /> (غیرممکن) تا <InlineMath math="1" /> (قطعی) که شانس رخ دادن یک اتفاق تصادفی را نشان می‌دهد. اگر یک سکه سالم داشته باشیم، احتمال شیر آمدن <InlineMath math="0.5" /> و احتمال خط آمدن <InlineMath math="1 - 0.5 = 0.5" /> است.
           </li>
           <li>
-            <strong>استقلال نمونه‌ها (Independence):</strong> دو رویداد مستقل هستند اگر رخ دادن یکی هیچ تأثیری روی شانس رخ دادن دیگری نگذارد. وقتی یک سکه را ۴ بار پرتاب می‌کنیم، پرتاب دوم حافظه‌ای از پرتاب اول ندارد! در رویدادهای مستقل، احتمال رخ دادن هم‌زمان آن‌ها برابر <strong>حاصل‌ضرب</strong> احتمال‌هایشان است.
+            <strong>استقلال نمونه‌ها (Independence):</strong> دو اتفاق زمانی مستقل هستند که رخ دادن یکی هیچ تأثیری روی شانس رخ دادن دیگری نگذارد. وقتی یک سکه را ۴ بار پرتاب می‌کنیم، پرتاب دوم هیچ حافظه‌ای از پرتاب اول ندارد! یک قانون مهم احتمال می‌گوید: اگر اتفاق‌ها مستقل باشند، احتمال رخ دادن هم‌زمان آن‌ها برابر <strong>حاصل‌ضرب</strong> احتمال تک‌تک آن‌هاست (مثلاً شانس دو بار شیر آمدن پیاپی با سکه سالم برابر است با <InlineMath math="0.5 \times 0.5 = 0.25" />).
           </li>
           <li>
-            <strong>تفاوت <InlineMath math="\sum" /> و <InlineMath math="\prod" />:</strong> همان‌طور که علامت <InlineMath math="\sum_{i=1}^{m} a_i = a_1 + a_2 + \cdots + a_m" /> برای <em>جمع زدن</em> به کار می‌رود، علامت <InlineMath math="\prod_{i=1}^{m} a_i = a_1 \times a_2 \times \cdots \times a_m" /> برای <em>ضرب کردن</em> جملات در یکدیگر استفاده می‌شود.
+            <strong>تفاوت <InlineMath math="\sum" /> و <InlineMath math="\prod" />:</strong> همان‌طور که علامت سیگما (<InlineMath math="\sum_{i=1}^{m} a_i = a_1 + a_2 + \cdots + a_m" />) برای <em>جمع زدن</em> به کار می‌رود، علامت پی بزرگ (<InlineMath math="\prod_{i=1}^{m} a_i = a_1 \times a_2 \times \cdots \times a_m" />) دقیقاً همان کار را برای <em>ضرب کردن</em> جملات در یکدیگر انجام می‌دهد.
           </li>
         </ul>
 
@@ -49,15 +50,15 @@ export const part4Lessons: Lesson[] = [
             <strong>درستنمایی (Likelihood):</strong> آزمایش قبلاً انجام شده و داده‌ها <em>ثابت و قطعی</em> در دست ما هستند؛ اما پارامتر <InlineMath math="\theta" /> مجهول است! در اینجا تابع درستنمایی <InlineMath math="L(\theta)" /> را تعریف می‌کنیم تا بسنجیم برای مقادیر مختلف <InlineMath math="\theta" />، داده‌های مشاهده‌شده چقدر محتمل و سازگار بوده‌اند (داده ثابت است، پارامتر متغیر).
           </li>
         </ul>
-        <div className="rounded-xl border border-stone-200 bg-white p-5 text-[16px] text-stone-800 leading-8">
+        <div className="rounded-xl border border-stone-200 bg-white p-5 text-[15px] text-stone-800 leading-8">
           <strong>هشدار علمی مهم:</strong> درستنمایی (<InlineMath math="L(\theta)" />) را به عنوان «احتمال درست بودن پارامتر <InlineMath math="\theta" />» تفسیر نکنید! جمع مقادیر <InlineMath math="L(\theta)" /> روی همه <InlineMath math="\theta" /> ها لزوماً برابر ۱ نمی‌شود؛ درستنمایی فقط نشان می‌دهد <em>اگر</em> مقدار پارامتر برابر <InlineMath math="\theta" /> باشد، شانس تولید شدن داده‌های فعلی چقدر بوده است.
         </div>
 
         <h2 className="text-xl font-bold text-stone-900 pt-4">
-          مثال حل‌شده سکه و اثبات <InlineMath math="\hat{\theta}_{\text{MLE}} = 0.75" />
+          مثال حل‌شده پرتاب سکه و یافتن بیشینه درستنمایی (MLE)
         </h2>
         <p>
-          فرض کنید یک سکه (که ممکن است نااریب یا تقلبی باشد) را ۴ بار به صورت مستقل پرتاب کرده‌ایم و نتیجه شده: <strong>۳ بار شیر و ۱ بار خط</strong>. می‌خواهیم پارامتر مجهول <InlineMath math="\theta" /> (احتمال شیر آمدن این سکه) را تخمین بزنیم.
+          فرض کنید یک سکه (که ممکن است سالم یا تقلبی باشد) را ۴ بار به صورت مستقل پرتاب کرده‌ایم و نتیجه شده: <strong>۳ بار شیر و ۱ بار خط</strong>. می‌خواهیم پارامتر مجهول <InlineMath math="\theta" /> (احتمال شیر آمدن این سکه) را تخمین بزنیم.
         </p>
         <p>
           احتمال هر بار شیر آمدن برابر <InlineMath math="\theta" /> و احتمال خط آمدن برابر <InlineMath math="1 - \theta" /> است. چون پرتاب‌ها مستقل‌اند، احتمال مشاهده این ترتیب خاص (مثلاً شیر، شیر، شیر، خط) برابر حاصل‌ضرب احتمالات است؛ پس تابع درستنمایی به صورت زیر نوشته می‌شود:
@@ -69,12 +70,34 @@ export const part4Lessons: Lesson[] = [
         />
 
         <p>
-          ایده روش <strong>تخمین بیشینه درستنمایی (Maximum Likelihood Estimation · MLE)</strong> بسیار ساده و طبیعی است: «بهترین مقدار برای <InlineMath math="\theta" /> آن مقداری است که مشاهده داده‌های واقعی ما را تا حد ممکن محتمل کند». به عبارت ریاضی، دنبال نقطه‌ای می‌گردیم که <InlineMath math="L(\theta)" /> را بیشینه کند (نماد <InlineMath math="\arg\max_\theta" /> یعنی <em>آن مقدار از <InlineMath math="\theta" /> که تابع را به بیشترین مقدار می‌رساند</em>):
+          ایده روش <strong>تخمین بیشینه درستنمایی (Maximum Likelihood Estimation · MLE)</strong> بسیار ساده و طبیعی است: «بهترین مقدار برای <InlineMath math="\theta" /> آن مقداری است که مشاهده داده‌های واقعی ما را تا حد ممکن محتمل کند». به عبارت ریاضی، دنبال نقطه‌ای می‌گردیم که <InlineMath math="L(\theta)" /> را بیشینه کند (نماد{' '}
+          <MathHint
+            title="نماد arg max یعنی چه؟"
+            explanation={
+              <>
+                تفاوت <InlineMath math="\max" /> و <InlineMath math="\arg\max" />: اگر بیشترین ارتفاع یک کوه ۵۰۰۰ متر در نقطه <InlineMath math="x=3" /> باشد، <InlineMath math="\max" /> برابر ۵۰۰۰ (خود ارتفاع) است، اما <InlineMath math="\arg\max" /> برابر ۳ (مکان یا ورودی‌ای که قله را ساخته) است! در ML ما دنبال خودِ پارامتر <InlineMath math="\theta" /> هستیم، پس از <InlineMath math="\arg\max" /> استفاده می‌کنیم.
+              </>
+            }
+            mathTopicId="math-exp-log-prob"
+            mathTopicLabel="نمایی، لگاریتم و مبانی احتمال"
+          >
+            <InlineMath math="\arg\max_\theta" />
+          </MathHint>{' '}
+          یعنی <em>آن مقدار از <InlineMath math="\theta" /> که تابع را به بیشترین مقدار می‌رساند</em>):
         </p>
         <MathBlock math="\hat{\theta}_{\text{MLE}} = \arg\max_{\theta} L(\theta)" />
 
         <p>
-          بیایید با مشتق‌گیری مرحله‌به‌مرحله قله این تابع را پیدا کنیم. ابتدا پرانتز را باز می‌کنیم:
+          بیایید با{' '}
+          <MathHint
+            title="چرا در قله تابع، مشتق صفر می‌شود؟"
+            explanation="در بالاترین نقطه یک قله (یا پایین‌ترین نقطه یک دره)، خط مماس بر نمودار کاملاً افقی می‌شود و شیب آن برابر صفر است. بنابراین برای پیدا کردن بیشینه یک تابع هموار، مشتق آن را مساوی صفر قرار می‌دهیم."
+            mathTopicId="math-calculus-derivatives"
+            mathTopicLabel="مشتق و نقاط بهینه"
+          >
+            مشتق‌گیری مرحله‌به‌مرحله
+          </MathHint>{' '}
+          قله این تابع را پیدا کنیم. ابتدا پرانتز را باز می‌کنیم:
         </p>
         <MathBlock math="L(\theta) = \theta^3 - \theta^4" />
         <p>مشتق <InlineMath math="L(\theta)" /> نسبت به <InlineMath math="\theta" /> را می‌گیریم و برای یافتن قله، آن را برابر صفر قرار می‌دهیم:</p>
@@ -94,7 +117,24 @@ export const part4Lessons: Lesson[] = [
           در مسائل واقعی یادگیری ماشین، به جای ۴ پرتاب، هزاران یا میلیون‌ها نمونه داریم. ضرب کردن یک میلیون عدد کوچک بین <InlineMath math="0" /> و <InlineMath math="1" /> (مثلاً <InlineMath math="0.5^{10000}" />) آن‌قدر عدد کوچکی می‌سازد که در حافظه کامپیوتر به عنوان صفر مطلق گرد می‌شود؛ به این خطای محاسباتی <strong>Numerical Underflow</strong> می‌گوییم. علاوه بر این، مشتق گرفتن از حاصل‌ضرب هزاران تابع بسیار سخت است.
         </p>
         <p>
-          راه‌حل درخشان، گرفتن <strong>لگاریتم</strong> از تابع درستنمایی است که به آن <strong>Log-Likelihood</strong> می‌گوییم و با <InlineMath math="\ell(\theta)" /> نشان می‌دهیم:
+          راه‌حل درخشان، گرفتن{' '}
+          <MathHint
+            title="یادآوری قوانین پایه لگاریتم طبیعی (ln / log)"
+            explanation={
+              <>
+                <div className="space-y-1">
+                  <div>۱) <InlineMath math="\log(A \cdot B) = \log A + \log B" /> (ضرب را به جمع تبدیل می‌کند)</div>
+                  <div>۲) <InlineMath math="\log(A^k) = k \log A" /> (توان را به پشت می‌آورد)</div>
+                  <div>۳) مشتق لگاریتم طبیعی برابر است با <InlineMath math="\frac{d}{d\theta}\log(\theta) = \frac{1}{\theta}" />.</div>
+                </div>
+              </>
+            }
+            mathTopicId="math-exp-log-prob"
+            mathTopicLabel="نمایی، لگاریتم و مبانی احتمال"
+          >
+            لگاریتم طبیعی
+          </MathHint>{' '}
+          از تابع درستنمایی است که به آن <strong>Log-Likelihood</strong> می‌گوییم و با <InlineMath math="\ell(\theta)" /> نشان می‌دهیم:
         </p>
 
         <MathBlock math="\ell(\theta) = \log L(\theta)" />
@@ -141,35 +181,73 @@ export const part4Lessons: Lesson[] = [
     content: () => (
       <div className="space-y-6 text-stone-800 leading-8">
         <p>
-          در واقعیت، حتی اگر قیمت خانه واقعاً یک رابطه خطی با متراژ داشته باشد، دو خانه کاملاً هم‌متراژ در یک خیابان هرگز قیمت کاملاً یکسانی ندارند؛ یکی طبقه بالاتری است، یکی نورگیر بهتری دارد و دیگری چانه‌زنی بهتری داشته است. به همین دلیل نقاط واقعی دقیقاً روی خط راست نمی‌نشینند، بلکه حول آن پراکنده می‌شوند. برای مدل کردن این پراکندگی با زبان احتمال، ابتدا چند مفهوم آماری را از پایه مرور می‌کنیم.
+          در واقعیت، حتی اگر قیمت خانه واقعاً یک رابطه خطی با متراژ داشته باشد، دو خانه کاملاً هم‌متراژ در یک خیابان هرگز قیمت کاملاً یکسانی ندارند؛ یکی طبقه بالاتری است، یکی نورگیر بهتری دارد و دیگری چانه‌زنی بهتری داشته است. به همین دلیل نقاط واقعی دقیقاً روی خط راست نمی‌نشینند، بلکه حول آن پراکنده می‌شوند. برای مدل کردن این پراکندگی با زبان احتمال، ابتدا ببینیم خودِ «توزیع گوسی» اصلاً یعنی چه و چرا همه جا ظاهر می‌شود.
         </p>
 
         <h2 className="text-xl font-bold text-stone-900 pt-4">
-          مبانی آماری مورد نیاز: از متغیر تصادفی تا توزیع گوسی
+          اصلاً «توزیع گوسی» یعنی چه و چرا شکل زنگوله دارد؟
+        </h2>
+        <p>
+          فرض کنید قد ۱۰۰۰ فرد بزرگسال را اندازه می‌گیرید، یا خطای دماسنج اتاق را در ۵۰۰ روز ثبت می‌کنید، یا اختلاف قیمت واقعی خانه‌های ۱۰۰ متری را با خط میانگینشان مقایسه می‌کنید. چه الگویی می‌بینید؟
+        </p>
+        <ul className="list-disc pr-6 space-y-2">
+          <li>
+            بیشتر اندازه‌ها نزدیک یک مقدار مرکزی (مثلاً میانگین <InlineMath math="\mu" />) جمع شده‌اند.
+          </li>
+          <li>
+            کمی کمتر از آن‌ها، اندکی بالاتر یا پایین‌تر از میانگین هستند (به صورت تقریباً متقارن در چپ و راست).
+          </li>
+          <li>
+            مقادیر خیلی پرت و دور از مرکز (مثلاً دو برابر میانگین یا نصف آن) بسیار نادر هستند.
+          </li>
+        </ul>
+        <p>
+          اگر نمودار فراوانی این داده‌ها را رسم کنید، یک منحنی متقارن شبیه <strong>زنگوله (Bell Curve)</strong> می‌سازد. به این الگوی ریاضیِ زنگوله‌ای، <strong>توزیع گوسی (Gaussian Distribution)</strong> یا <strong>توزیع نرمال (Normal Distribution)</strong> می‌گویند (به افتخار ریاضی‌دان مشهور، کارل فریدریش گاوس).
+        </p>
+        <p>
+          <strong>اما چرا در طبیعت و یادگیری ماشین این‌قدر زیاد به توزیع گوسی برمی‌خوریم؟</strong> چون خطای قیمت یک خانه یا خطای یک حسگر، معمولاً ناشی از یک عامل تنها نیست؛ بلکه مجموع ده‌ها عامل کوچک و مستقل است (مثلاً طبقه واحد + رنگ دیوار + ترافیک کوچه + روحیه خریدار + خطای ثبت آگهی...). طبق یکی از شگفت‌انگیزترین قضایای ریاضی (<em>قضیه حد مرکزی</em>)، هرگاه تعداد زیادی عامل کوچک و مستقل با هم جمع شوند، اثرهای مثبت و منفی بیشترشان همدیگر را نزدیک صفر خنثی می‌کنند و توزیع مجموع آن‌ها ناگزیر شکل زنگوله‌ای <strong>گوسی</strong> می‌گیرد!
+        </p>
+
+        <h2 className="text-xl font-bold text-stone-900 pt-4">
+          چهار مفهوم کلیدی آماری برای خواندن نمودار گوسی
         </h2>
         <ul className="list-disc pr-6 space-y-2.5">
           <li>
-            <strong>متغیر تصادفی (Random Variable):</strong> متغیری که مقدار عددی آن حاصل یک پدیده تصادفی است (مثلاً دمای فردا یا خطای قیمت‌گذاری یک خانه).
+            <strong>متغیر تصادفی (Random Variable):</strong> متغیری که مقدار عددی آن از پیش قطعی نیست و حاصل یک پدیده تصادفی است (مثل خطای قیمت‌گذاری یک خانه خاص).
           </li>
           <li>
-            <strong>توزیع احتمال (Probability Distribution):</strong> قانونی که نشان می‌دهد مقادیر مختلف یک متغیر تصادفی با چه شانس یا فراوانی‌ای رخ می‌دهند.
+            <strong>میانگین (Mean: <InlineMath math="\mu" />):</strong> مرکز ثقل توزیع که قله زنگوله دقیقاً روی آن قرار می‌گیرد. تغییر <InlineMath math="\mu" /> کل زنگوله را به چپ یا راست جابه‌جا می‌کند.
           </li>
           <li>
-            <strong>میانگین (Mean: <InlineMath math="\mu" />):</strong> مرکز ثقل یا مقدار مورد انتظار توزیع که قله نمودار پیوسته متقارن روی آن قرار می‌گیرد.
+            <strong>
+              <MathHint
+                title="تفاوت واریانس (σ²) و انحراف معیار (σ)"
+                explanation={
+                  <>
+                    <div className="space-y-1">
+                      <div><strong>واریانس (<InlineMath math="\sigma^2" />):</strong> میانگین مجذور فاصله داده‌ها از میانگین است (<InlineMath math="\frac{1}{m}\sum(z^{(i)}-\mu)^2" />). به دلیل توان ۲، واحدش مربع واحد اصلی است (مثلاً متر مربع به جای متر).</div>
+                      <div><strong>انحراف معیار (<InlineMath math="\sigma" />):</strong> ریشه دوم واریانس است تا دوباره هم‌واحد با خود داده‌ها شود و پهنای زنگوله را با مقیاس واقعی نشان دهد.</div>
+                    </div>
+                  </>
+                }
+                mathTopicId="math-sigma-product"
+                mathTopicLabel="میانگین، واریانس و انحراف معیار"
+              >
+                واریانس (<InlineMath math="\sigma^2" />) و انحراف معیار (<InlineMath math="\sigma" />)
+              </MathHint>
+              :
+            </strong> معیار میزان پراکندگی یا پهنای زنگوله. اگر <InlineMath math="\sigma" /> کوچک باشد زنگوله باریک و بلند است (داده‌ها نزدیک مرکز جمع‌اند)؛ و اگر <InlineMath math="\sigma" /> بزرگ باشد زنگوله پهن و کوتاه می‌شود (پراکندگی و نویز زیاد است).
           </li>
           <li>
-            <strong>واریانس (Variance: <InlineMath math="\sigma^2" />) و انحراف معیار (Standard Deviation: <InlineMath math="\sigma" />):</strong> معیارهایی برای سنجش میزان پراکندگی داده‌ها حول میانگین. اگر <InlineMath math="\sigma" /> کوچک باشد داده‌ها بسیار نزدیک به میانگین جمع شده‌اند، و اگر بزرگ باشد در بازه وسیعی پراکنده هستند.
-          </li>
-          <li>
-            <strong>استقلال و هم‌توزیعی (IID):</strong> مخفف Independent and Identically Distributed؛ یعنی همه نمونه‌ها مستقل از یکدیگر هستند و همگی از یک توزیع آماری یکسان تولید شده‌اند.
+            <strong>استقلال و هم‌توزیعی (IID):</strong> مخفف Independent and Identically Distributed؛ یعنی هر نمونه مستقل از بقیه نمونه‌ها رخ داده و همه نمونه‌ها از یک زنگوله یکسان (با <InlineMath math="\sigma^2" /> مشترک) بیرون آمده‌اند.
           </li>
         </ul>
 
         <h2 className="text-xl font-bold text-stone-900 pt-4">
-          توزیع گوسی (Gaussian / Normal Distribution) و تابع چگالی احتمال (PDF)
+          کالبدشکافی فرمول گوسی و تفاوت چگالی (PDF) با احتمال
         </h2>
         <p>
-          مهم‌ترین توزیع برای متغیرهای پیوسته در طبیعت و یادگیری ماشین، <strong>توزیع گوسی (زنگوله‌ای)</strong> است. وقتی مجموعه‌ای از عوامل کوچک و مستقل روی یک پدیده اثر می‌گذارند (مثل خطاهای کوچک اندازه‌گیری یا تفاوت‌های جزئی خانه‌ها)، توزیع نهایی معمولاً شکل زنگوله‌ای گوسی به خود می‌گیرد:
+          ریاضی‌دان‌ها شکل آن زنگوله متقارن را با این فرمول توصیف می‌کنند (نگران ظاهرش نباشید، الان تک‌تک اجزایش را به فارسی ساده باز می‌کنیم!):
         </p>
 
         <MathBlock
@@ -177,73 +255,96 @@ export const part4Lessons: Lesson[] = [
           caption="تابع چگالی احتمال (PDF) توزیع گوسی با میانگین μ و واریانس σ²"
         />
 
-        <p>بیایید تک‌تک بخش‌های این فرمول ظاهراً ترسناک را ساده کنیم:</p>
-        <ul className="list-disc pr-6 space-y-2">
+        <p>هر بخش این فرمول یک وظیفه ساده و روشن دارد:</p>
+        <ul className="list-disc pr-6 space-y-2.5">
           <li>
-            <strong>عبارت <InlineMath math="(z - \mu)^2" />:</strong> فاصله نقطه <InlineMath math="z" /> تا میانگین <InlineMath math="\mu" /> را اندازه می‌گیرد. هرچه از مرکز دورتر شویم، این فاصله بیشتر می‌شود.
+            <strong>بخش فاصله <InlineMath math="(z - \mu)^2" />:</strong> فاصله نقطه <InlineMath math="z" /> را تا مرکز زنگوله (<InlineMath math="\mu" />) اندازه می‌گیرد و به توان دو می‌رساند تا چه به راست بروید و چه به چپ، فاصله همیشه مثبت و متقارن حساب شود.
           </li>
           <li>
-            <strong>علامت منفی و <InlineMath math="\exp(-\dots)" />:</strong> یعنی تابع نمایی <InlineMath math="e^{-(\text{فاصله})}" />. وقتی فاصله از <InlineMath math="\mu" /> صفر باشد، <InlineMath math="e^0 = 1" /> (بیشترین ارتفاع قله) است و هرچه دورتر شویم، مقدار نمایی منفی به سرعت به سمت صفر افت می‌کند و همان دو دم زنگوله را می‌سازد.
+            <strong>بخش زنگوله‌ساز <InlineMath math="\exp(-\dots)" />:</strong> نماد{' '}
+            <MathHint
+              title="تابع نمایی exp(u) یعنی چه؟"
+              explanation={
+                <>
+                  <InlineMath math="\exp(u)" /> همان <InlineMath math="e^u" /> است که در آن <InlineMath math="e \approx 2.718" /> عدد نپر است. برای اعداد منفی مثل <InlineMath math="e^{-u}" />، در <InlineMath math="u=0" /> مقدارش ۱ است و هرچه <InlineMath math="u" /> بزرگ‌تر شود، خیلی سریع و نرم به سمت صفر پایین می‌آید (اما هیچ‌وقت منفی نمی‌شود!).
+                </>
+              }
+              mathTopicId="math-exp-log-prob"
+              mathTopicLabel="تابع نمایی (exp) و لگاریتم"
+            >
+              <InlineMath math="\exp(u) = e^u" />
+            </MathHint>{' '}
+            با علامت منفی، همان منحنی زنگوله‌ای را می‌سازد! وقتی دقیقاً روی میانگین باشید (<InlineMath math="z = \mu" />)، توان صفر می‌شود و <InlineMath math="e^0 = 1" /> (اوج قله) را می‌سازد؛ هرچه از مرکز دورتر شوید، توان منفی بزرگ‌تر می‌شود و ارتفاع منحنی به سرعت افت می‌کند تا به صفر نزدیک شود.
           </li>
           <li>
-            <strong>تقسیم بر <InlineMath math="2\sigma^2" />:</strong> مقیاس فاصله را بر اساس واریانس تنظیم می‌کند تا اگر پراکندگی (<InlineMath math="\sigma" />) زیاد است، منحنی دیرتر افت کند و پهن‌تر شود.
+            <strong>تقسیم بر <InlineMath math="2\sigma^2" />:</strong> اگر پراکندگی داده‌ها (<InlineMath math="\sigma" />) زیاد باشد، تقسیم فاصله بر <InlineMath math="2\sigma^2" /> باعث می‌شود افت منحنی آرام‌تر شود و زنگوله پهن‌تر گردد.
           </li>
           <li>
-            <strong>ضریب <InlineMath math="\frac{1}{\sigma\sqrt{2\pi}}" />:</strong> یک ثابت نرمال‌ساز است که تضمین می‌کند مساحت کل زیر منحنی از <InlineMath math="-\infty" /> تا <InlineMath math="+\infty" /> دقیقاً برابر با <InlineMath math="1" /> باشد.
+            <strong>ضریب <InlineMath math="\frac{1}{\sigma\sqrt{2\pi}}" />:</strong> در قوانین احتمال، <em>مساحت کل</em> زیر نمودار توزیع همیشه باید دقیقاً برابر با <InlineMath math="1" /> (صد درصد) باشد. اگر فقط <InlineMath math="\exp(\dots)" /> را بکشیم، مساحت زیرش برابر <InlineMath math="\sigma\sqrt{2\pi}" /> می‌شود؛ پس برای اینکه مساحت دقیقاً <InlineMath math="1" /> شود، فرمول را به این عدد ثابت تقسیم کرده‌اند!
           </li>
         </ul>
         <p>
-          <strong>تفاوت احتمال و چگالی احتمال:</strong> در یک متغیر پیوسته، احتمال اینکه مقدار دقیقاً مثلاً <InlineMath math="1.500000\dots" /> شود برابر صفر است! مقدار <InlineMath math="p(z)" /> که از فرمول <strong>تابع چگالی احتمال (PDF)</strong> به دست می‌آید، احتمال نیست بلکه <em>تراکم یا شدت احتمال</em> در اطراف نقطه <InlineMath math="z" /> است (حتی می‌تواند از ۱ بزرگ‌تر شود وقتی <InlineMath math="\sigma" /> خیلی کوچک باشد)، و این <em>مساحت زیر منحنی</em> بین دو نقطه است که احتمال واقعی رخ دادن در آن بازه را می‌دهد.
+          <strong>یک نکته بسیار ظریف (تفاوت احتمال و چگالی احتمال):</strong> در متغیرهای پیوسته (مثل قد یا قیمت)، احتمال اینکه قد یک نفر دقیقاً برابر با <InlineMath math="175.000000\dots" /> سانتی‌متر شود، صفر است! مقدار <InlineMath math="p(z)" /> که از فرمول <strong>تابع چگالی احتمال (PDF)</strong> به دست می‌آید، <em>احتمال</em> نیست بلکه <em>تراکم احتمال</em> (ارتفاع منحنی) در اطراف <InlineMath math="z" /> است (و حتی وقتی زنگوله خیلی باریک باشد می‌تواند از ۱ هم بیشتر شود!). در اینجا این <strong>مساحت زیر منحنی</strong> بین دو نقطه (مثلاً بین ۱۷۴ تا ۱۷۶ سانتی‌متر) است که احتمال واقعی رخ دادن را نشان می‌دهد.
         </p>
 
         <GaussianDistPlot />
 
         <h2 className="text-xl font-bold text-stone-900 pt-4">
-          مدل احتمالاتی رگرسیون خطی
+          مدل احتمالاتی رگرسیون خطی: پیوند خط راست با زنگوله گوسی
         </h2>
         <p>
-          اکنون می‌توانیم دنیای واقعی را خیلی تمیز مدل کنیم: فرض می‌کنیم خروجی واقعی <InlineMath math="y^{(i)}" /> از جمع شدن پیش‌بینی خطی مدل با یک جمله خطای تصادفی یا <strong>نویز (Noise)</strong> به نام <InlineMath math="\epsilon^{(i)}" /> به دست می‌آید:
+          حالا می‌توانیم پراکنده بودن نقاط حول خط رگرسیون را با زبان احتمال مدل کنیم. فرض می‌کنیم قیمت واقعی <InlineMath math="y^{(i)}" /> از جمع شدن پیش‌بینی خطی مدل (درس ۸) با یک خطای تصادفی یا <strong>نویز (Noise)</strong> به نام <InlineMath math="\epsilon^{(i)}" /> ساخته می‌شود:
         </p>
 
         <MathBlock math="y^{(i)} = \theta^T x^{(i)} + \epsilon^{(i)}, \qquad \epsilon^{(i)} \stackrel{\text{iid}}{\sim} \mathcal{N}(0, \sigma^2)" />
 
-        <p>چرا این مفروضات را می‌گذاریم؟</p>
+        <p>چرا برای خطای <InlineMath math="\epsilon^{(i)}" /> توزیع گوسی با میانگین صفر (<InlineMath math="\mathcal{N}(0, \sigma^2)" />) در نظر می‌گیریم؟</p>
         <ul className="list-disc pr-6 space-y-2">
           <li>
-            <strong>چرا نویز اضافه می‌شود؟</strong> تا اثر عوامل اندازه‌گیری‌نشده (مثل طبقه، نور، سلیقه خریدار یا خطای ثبت قیمت) را که در بردار ویژگی‌های <InlineMath math="x^{(i)}" /> وجود ندارند، مدل کنیم؛ به همین دلیل خروجی واقعی دقیقاً روی خط قرار نمی‌گیرد.
+            <strong>چرا نویز اضافه می‌شود؟</strong> تا اثر تمام ویژگی‌های ثبت‌نشده (مثل طبقه، نور، سلیقه خریدار یا خطای ثبت قیمت) که در بردار <InlineMath math="x^{(i)}" /> نیستند را مدل کنیم.
           </li>
           <li>
-            <strong>چرا میانگین نویز صفر فرض می‌شود؟</strong> اگر میانگین خطاهای تصادفی غیرصفر (مثلاً همیشه <InlineMath math="+0.5" />) بود، می‌توانستیم آن مقدار ثابت را به <InlineMath math="\theta_0" /> اضافه کنیم تا خطاهای باقی‌مانده میانگین صفر داشته باشند.
+            <strong>چرا میانگین نویز صفر است؟</strong> اگر خطاهای تصادفی یک سوگیری ثابت (مثلاً همیشه <InlineMath math="+0.5" />) داشتند، آن عدد ثابت می‌توانست جذب عرض از مبدأ <InlineMath math="\theta_0" /> شود تا میانگین خطاهای باقی‌مانده صفر گردد.
           </li>
           <li>
-            <strong>واریانس <InlineMath math="\sigma^2" /> چه مفهومی دارد؟</strong> نشان می‌دهد داده‌ها چقدر حول خط اصلی پراکنده هستند (شدت نویز).
-          </li>
-          <li>
-            <strong>IID بودن یعنی چه؟</strong> یعنی خطای یک خانه مستقل از خطای خانه دیگر است و همه خانه‌ها میزان پراکندگی مشابهی (<InlineMath math="\sigma^2" /> یکسان) دارند.
+            <strong>چرا گوسی و IID؟</strong> چون این خطا حاصل جمع عوامل کوچک و مستقل است (گوسی) و خطای یک خانه به خانه دیگر ربطی ندارد و همگی شدت پراکندگی مشابهی (<InlineMath math="\sigma^2" />) دارند (IID).
           </li>
         </ul>
 
         <h2 className="text-xl font-bold text-stone-900 pt-4">
-          استخراج توزیع شرطی خروجی <InlineMath math="y^{(i)} \mid x^{(i)}; \theta" />
+          استخراج توزیع شرطی خروجی مدل بر اساس ورودی و پارامترها
         </h2>
         <p>
-          اگر <InlineMath math="x^{(i)}" /> و <InlineMath math="\theta" /> مشخص باشند، مقدار <InlineMath math="\theta^T x^{(i)}" /> یک عدد ثابت است. وقتی یک عدد ثابت را به یک متغیر گوسی با میانگین <InlineMath math="0" /> و واریانس <InlineMath math="\sigma^2" /> اضافه می‌کنیم، توزیع فقط به اندازه آن عدد ثابت شیفت پیدا می‌کند و واریانسش هیچ تغییری نمی‌کند! پس توزیع شرطی خروجی برابر است با:
+          اگر ورودی <InlineMath math="x^{(i)}" /> و پارامتر{' '}
+          <MathHint
+            title="یادآوری نمایش برداری فرضیه خطی"
+            explanation={
+              <>
+                <InlineMath math="\theta^T x^{(i)} = \theta_0 + \theta_1 x_1^{(i)} + \dots + \theta_n x_n^{(i)}" />؛ وقتی <InlineMath math="x^{(i)}" /> و <InlineMath math="\theta" /> مشخص باشند، این عبارت یک عدد ثابت است.
+              </>
+            }
+            lessonId="multiple-linear-regression"
+            lessonLabel="رگرسیون خطی با چند ویژگی"
+          >
+            <InlineMath math="\theta^T x^{(i)}" />
+          </MathHint>{' '}
+          را بدانیم، اضافه کردن یک عدد ثابت به متغیر گوسی <InlineMath math="\epsilon^{(i)} \sim \mathcal{N}(0, \sigma^2)" /> فقط مرکز زنگوله را از <InlineMath math="0" /> به روی عدد <InlineMath math="\theta^T x^{(i)}" /> منتقل می‌کند و پهنای زنگوله (<InlineMath math="\sigma^2" />) هیچ تغییری نمی‌کند! پس کافی است در فرمول گوسی به جای <InlineMath math="z" /> بگذاریم <InlineMath math="y^{(i)}" /> و به جای <InlineMath math="\mu" /> بگذاریم <InlineMath math="\theta^T x^{(i)}" />:
         </p>
 
         <MathBlock math="y^{(i)} \mid x^{(i)}; \, \theta \sim \mathcal{N}\left(\theta^T x^{(i)}, \; \sigma^2\right)" />
         <MathBlock
           math="p\left(y^{(i)} \mid x^{(i)}; \, \theta\right) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left( -\frac{\left(y^{(i)} - \theta^T x^{(i)}\right)^2}{2\sigma^2} \right)"
-          caption="تابع چگالی احتمال شرطی خروجی: مرکز توزیع دقیقاً روی پیش‌بینی مدل θᵀx قرار دارد"
+          caption="تابع چگالی احتمال شرطی خروجی: مرکز زنگوله گوسی دقیقاً روی پیش‌بینی خطی مدل قرار دارد"
         />
 
         <ConditionalGaussianRegressionPlot />
       </div>
     ),
     summaryPoints: [
-      <>توزیع گوسی با میانگین <InlineMath math="\mu" /> (مرکز قله) و انحراف معیار <InlineMath math="\sigma" /> (پهنای زنگوله) مشخص می‌شود و مساحت کل زیر آن برابر ۱ است.</>,
-      <>مقدار <InlineMath math="p(z)" /> در تابع پیوسته «چگالی احتمال» است، نه خود احتمال؛ احتمال واقعی از مساحت زیر منحنی در یک بازه به دست می‌آید.</>,
+      <>توزیع گوسی (زنگوله‌ای) شکل طبیعی تجمع خطاهای مستقل کوچک حول میانگین <InlineMath math="\mu" /> است و پهنای آن با انحراف معیار <InlineMath math="\sigma" /> تعیین می‌شود.</>,
+      <>مقدار <InlineMath math="p(z)" /> در متغیر پیوسته «چگالی احتمال» است، نه خود احتمال؛ احتمال واقعی از مساحت زیر زنگوله در یک بازه به دست می‌آید.</>,
       <>در مدل احتمالاتی رگرسیون فرض می‌کنیم <InlineMath math="y^{(i)} = \theta^T x^{(i)} + \epsilon^{(i)}" /> که نویز <InlineMath math="\epsilon^{(i)}" /> دارای توزیع مستقل <InlineMath math="\mathcal{N}(0, \sigma^2)" /> است.</>,
-      <>در نتیجه، خروجی شرطی دارای توزیع گوسی <InlineMath math="y^{(i)} \mid x^{(i)}; \theta \sim \mathcal{N}(\theta^T x^{(i)}, \sigma^2)" /> است که مرکز آن روی خط رگرسیون قرار دارد.</>,
+      <>در نتیجه، به ازای هر ورودی <InlineMath math="x^{(i)}" />، خروجی <InlineMath math="y^{(i)}" /> یک توزیع گوسی به مرکز <InlineMath math="\theta^T x^{(i)}" /> و واریانس <InlineMath math="\sigma^2" /> دارد.</>,
     ],
   },
   {
@@ -254,14 +355,27 @@ export const part4Lessons: Lesson[] = [
     content: () => (
       <div className="space-y-6 text-stone-800 leading-8">
         <p>
-          اکنون به نقطه اوج و پیوند زیبای دو بخش اصلی این کتاب می‌رسیم. در فصل ۵ با شهود هندسی، تابع هزینه مربعات خطا (<InlineMath math="J(\theta)" />) را تعریف کردیم. در دو فصل اخیر، بدون هیچ اشاره‌ای به مربعات خطا، فقط یک مدل احتمالاتی با نویز گوسی و روش بیشینه درستنمایی (MLE) ساختیم. حال ببینیم وقتی روش MLE را روی مدل رگرسیون گوسی پیاده می‌کنیم، چه فرمولی ظاهر می‌شود!
+          اکنون به نقطه اوج و پیوند زیبای دو بخش اصلی این کتاب می‌رسیم. در درس پنجم با شهود هندسی، تابع هزینه مربعات خطا (<InlineMath math="J(\theta)" />) را تعریف کردیم. در دو درس اخیر، بدون هیچ اشاره‌ای به مربعات خطا، فقط یک مدل احتمالاتی با نویز گوسی و روش بیشینه درستنمایی (MLE) ساختیم. حال ببینیم وقتی روش MLE را روی مدل رگرسیون گوسی پیاده می‌کنیم، چه معجزه ریاضی رخ می‌دهد!
         </p>
 
         <h2 className="text-xl font-bold text-stone-900 pt-4">
           گام اول: ساخت تابع Likelihood تحت مفروضات گوسی
         </h2>
         <p>
-          فرض می‌کنیم خطاها (<InlineMath math="\epsilon^{(i)}" />) مستقل و هم‌توزیع (IID) با توزیع گوسی، میانگین صفر و واریانس مشترک مثبت <InlineMath math="\sigma^2 > 0" /> هستند. با توجه به نتیجه فصل قبل، چگالی شرطی هر نمونه را می‌دانیم و چون نمونه‌ها مستقل هستند، تابع درستنمایی کل دیتاست برابر حاصل‌ضرب آن‌هاست:
+          فرض می‌کنیم خطاها (<InlineMath math="\epsilon^{(i)}" />) مستقل و هم‌توزیع (IID) با{' '}
+          <MathHint
+            title="یادآوری توزیع گوسی شرطی"
+            explanation={
+              <>
+                در درس قبل دیدیم اگر نویز <InlineMath math="\epsilon^{(i)} \sim \mathcal{N}(0, \sigma^2)" /> باشد، خروجی <InlineMath math="y^{(i)}" /> حول <InlineMath math="\theta^T x^{(i)}" /> توزیع زنگوله‌ای گوسی دارد.
+              </>
+            }
+            lessonId="probabilistic-linear-regression"
+            lessonLabel="تفسیر احتمالاتی رگرسیون خطی"
+          >
+            توزیع گوسی
+          </MathHint>
+          ، میانگین صفر و واریانس مشترک مثبت <InlineMath math="\sigma^2 > 0" /> هستند. چون نمونه‌ها مستقل‌اند، درستنمایی کل <InlineMath math="m" /> نمونه برابر حاصل‌ضرب چگالی شرطی آن‌هاست:
         </p>
 
         <MathBlock math="L(\theta) = \prod_{i=1}^{m} p\left(y^{(i)} \mid x^{(i)}; \, \theta\right) = \prod_{i=1}^{m} \frac{1}{\sigma\sqrt{2\pi}} \exp\left( -\frac{\left(y^{(i)} - \theta^T x^{(i)}\right)^2}{2\sigma^2} \right)" />
@@ -270,19 +384,28 @@ export const part4Lessons: Lesson[] = [
           گام دوم: استخراج مرحله‌به‌مرحله Log-Likelihood
         </h2>
         <p>
-          برای راحت‌تر شدن کار و جلوگیری از خطاهای عددی، از طرفین لگاریتم طبیعی می‌گیریم (<InlineMath math="\ell(\theta) = \log L(\theta)" />):
+          همان‌طور که در{' '}
+          <MathHint
+            title="چرا به جای L(θ) از Log-Likelihood استفاده می‌کنیم؟"
+            explanation="لگاریتم یک تابع اکیداً صعودی است؛ بنابراین مکان بیشینه (argmax) را تغییر نمی‌دهد، اما حاصل‌ضرب پیچیده را به جمع ساده تبدیل کرده و خطای Underflow را از بین می‌برد."
+            lessonId="probability-and-mle"
+            lessonLabel="احتمال و بیشینه‌سازی درستنمایی (MLE)"
+          >
+            درس ۱۲
+          </MathHint>{' '}
+          دیدیم، برای راحت‌تر شدن محاسبات از طرفین لگاریتم طبیعی می‌گیریم (<InlineMath math="\ell(\theta) = \log L(\theta)" />):
         </p>
 
         <p><strong>مرحله ۱ (تبدیل حاصل‌ضرب به مجموع):</strong> با استفاده از <InlineMath math="\log \prod a_i = \sum \log a_i" /> داریم:</p>
         <MathBlock math="\ell(\theta) = \sum_{i=1}^{m} \log \left[ \frac{1}{\sigma\sqrt{2\pi}} \exp\left( -\frac{\left(y^{(i)} - \theta^T x^{(i)}\right)^2}{2\sigma^2} \right) \right]" />
 
-        <p><strong>مرحله ۲ (جداسازی اجزای ضرب درون لگاریتم):</strong> چون <InlineMath math="\log(A \cdot B) = \log A + \log B" /> است:</p>
+        <p><strong>مرحله ۲ (جداسازی اجزای ضرب درون لگاریتم):</strong> چون <InlineMath math="\log(A \cdot B) = \log A + \log B" /> است، کسر ثابت از <InlineMath math="\exp" /> جدا می‌شود:</p>
         <MathBlock math="\ell(\theta) = \sum_{i=1}^{m} \left[ \log\left(\frac{1}{\sigma\sqrt{2\pi}}\right) + \log \exp\left( -\frac{\left(y^{(i)} - \theta^T x^{(i)}\right)^2}{2\sigma^2} \right) \right]" />
 
-        <p><strong>مرحله ۳ (ساده کردن log و exp):</strong> لگاریتم طبیعی معکوس تابع نمایی <InlineMath math="\exp" /> است (<InlineMath math="\log(\exp(u)) = u" />):</p>
+        <p><strong>مرحله ۳ (حذف شدن log و exp):</strong> چون لگاریتم طبیعی و <InlineMath math="\exp" /> معکوس یکدیگرند (<InlineMath math="\log(\exp(u)) = u" />)، توان مستقیماً پایین می‌آید:</p>
         <MathBlock math="\ell(\theta) = \sum_{i=1}^{m} \left[ \log\left(\frac{1}{\sigma\sqrt{2\pi}}\right) - \frac{\left(y^{(i)} - \theta^T x^{(i)}\right)^2}{2\sigma^2} \right]" />
 
-        <p><strong>مرحله ۴ (خارج کردن ضرایب ثابت از مجموع):</strong> جمله اول به <InlineMath math="i" /> وابسته نیست، پس جمع زدن <InlineMath math="m" /> بار آن می‌شود <InlineMath math="m" /> برابر خودش. در جمله دوم نیز ضریب ثابت <InlineMath math="\frac{1}{2\sigma^2}" /> را از علامت <InlineMath math="\sum" /> بیرون می‌آوریم:</p>
+        <p><strong>مرحله ۴ (خارج کردن ثوابت از علامت سیگما):</strong> جمله اول به <InlineMath math="i" /> وابسته نیست، پس جمع زدن <InlineMath math="m" /> بار آن می‌شود <InlineMath math="m" /> برابر خودش. در جمله دوم نیز عدد ثابت <InlineMath math="\frac{1}{2\sigma^2}" /> را از علامت <InlineMath math="\sum" /> بیرون می‌آوریم:</p>
         <MathBlock
           math="\ell(\theta) = m \log\frac{1}{\sigma\sqrt{2\pi}} - \frac{1}{2\sigma^2} \sum_{i=1}^{m} \left(y^{(i)} - \theta^T x^{(i)}\right)^2"
           caption="فرمول نهایی Log-Likelihood برای رگرسیون خطی با نویز گوسی"
@@ -296,19 +419,19 @@ export const part4Lessons: Lesson[] = [
         </p>
         <ul className="list-disc pr-6 space-y-2">
           <li>
-            جمله اول (<InlineMath math="m \log\frac{1}{\sigma\sqrt{2\pi}}" />) اصلاً به <InlineMath math="\theta" /> وابسته نیست! یک عدد ثابت است و در بهینه‌سازی نسبت به <InlineMath math="\theta" /> هیچ نقشی ندارد.
+            جمله اول (<InlineMath math="m \log\frac{1}{\sigma\sqrt{2\pi}}" />) اصلاً شامل <InlineMath math="\theta" /> نیست! پس یک عدد ثابت است و در انتخاب بهترین <InlineMath math="\theta" /> هیچ تأثیری ندارد.
           </li>
           <li>
-            جمله دوم دارای یک <strong>علامت منفی</strong> و یک ضریب مثبت ثابت <InlineMath math="\frac{1}{2\sigma^2}" /> است. هر وقت یک عدد ثابت را منهای یک عبارت مثبت کنیم، بیشترین مقدار کل زمانی رخ می‌دهد که آن عبارت منفی‌شده <em>کمترین مقدار ممکن</em> را داشته باشد!
+            جمله دوم دارای یک <strong>علامت منفی</strong> و ضریب مثبت ثابت <InlineMath math="\frac{1}{2\sigma^2}" /> است. هرگاه بخواهیم عبارتی به شکل <InlineMath math="(\text{ثابت}) - (\text{مقدار مثبت})" /> را بزرگ‌ترین مقدار ممکن کنیم، دقیقاً باید آن مقدار مثبت را به <em>کوچک‌ترین مقدار ممکن</em> برسانیم!
           </li>
         </ul>
         <p>
-          بنابراین، بیشینه‌سازی <InlineMath math="\ell(\theta)" /> نسبت به <InlineMath math="\theta" /> دقیقاً معادل <strong>کمینه‌سازی</strong> مجموع مربعات خطا، و با تقسیم بر <InlineMath math="m" /> دقیقاً معادل کمینه‌سازی همان تابع هزینه معروف فصل ۵ است:
+          بنابراین، بیشینه‌سازی <InlineMath math="\ell(\theta)" /> نسبت به <InlineMath math="\theta" /> دقیقاً معادل <strong>کمینه‌سازی</strong> مجموع مربعات خطا، و با تقسیم بر عدد ثابت و مثبت <InlineMath math="m" /> دقیقاً معادل کمینه‌سازی همان تابع هزینه معروف درس پنجم است:
         </p>
 
         <MathBlock
           math="\arg\max_\theta \ell(\theta) \;=\; \arg\min_\theta \frac{1}{2} \sum_{i=1}^{m} \left(y^{(i)} - \theta^T x^{(i)}\right)^2 \;=\; \arg\min_\theta J(\theta)"
-          caption="پیوند نهایی MLE با تابع هزینه J(θ) = (1/2m) Σ (y⁽ⁱ⁾ - θᵀx⁽ⁱ⁾)²"
+          caption="پیوند نهایی بیشینه درستنمایی (MLE) با تابع هزینه مربعات خطا"
         />
 
         <p>
@@ -317,7 +440,7 @@ export const part4Lessons: Lesson[] = [
 
         <LeastSquaresEquivPlot />
 
-        <div className="rounded-xl border border-stone-200 bg-white p-5 text-[16px] text-stone-800 leading-8">
+        <div className="rounded-xl border border-stone-200 bg-white p-5 text-[15px] text-stone-800 leading-8">
           <strong>نکته علمی و محدوده اعتبار این نتیجه:</strong> این هم‌ارزی زیبا میان کمینه‌سازی مربعات خطا و بیشینه‌سازی درستنمایی <em>فقط تحت مفروضات مشخصی</em> برقرار است: اینکه خطاها مستقل و هم‌توزیع (IID) باشند، میانگین صفر و واریانس ثابت داشته باشند و از <strong>توزیع گوسی</strong> پیروی کنند. اگر در یک مسئله دیگر فرض کنیم خطاها توزیع لاپلاس دارند (به‌جای توان دو، قدر مطلق در نما ظاهر می‌شود) یا مسئله دسته‌بندی برنولی است، دیگر تابع هزینه مربعات خطا به دست نمی‌آید و نباید این نتیجه را بدون شرط به همه مدل‌های آماری تعمیم داد.
         </div>
       </div>

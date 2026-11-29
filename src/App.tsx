@@ -10,14 +10,18 @@ import {
   PanelRightOpen,
   Clock,
   CornerDownLeft,
+  Calculator,
 } from 'lucide-react';
 import { ALL_LESSONS, LESSON_GROUPS } from './chapters';
 import { PracticeAndExamView, CategoryFilter } from './components/PracticeAndExamView';
+import { MathPrerequisitesView } from './components/MathPrerequisitesView';
+import { MATH_TOPICS } from './data/mathFoundations';
+import { LessonNavigationProvider } from './context/LessonNavigationContext';
 
 const STORAGE_KEY = 'ml_textbook_active_lesson';
 const FONT_SIZE_KEY = 'ml_textbook_font_size';
 
-type AppSection = 'book' | 'exam';
+type AppSection = 'book' | 'math' | 'exam';
 type FontSizeOption = 'sm' | 'md' | 'lg';
 
 interface HeadingItem {
@@ -58,6 +62,7 @@ const GROUP_THEME: Record<
 export default function App() {
   const [section, setSection] = useState<AppSection>('book');
   const [examInitialCategory, setExamInitialCategory] = useState<CategoryFilter>('all');
+  const [activeMathTopicId, setActiveMathTopicId] = useState<string>(MATH_TOPICS[0].id);
 
   const [activeId, setActiveId] = useState<string>(() => {
     try {
@@ -122,7 +127,10 @@ export default function App() {
       const id = `sec-${activeLesson.id}-${idx}`;
       el.id = id;
       el.classList.add('scroll-mt-20');
-      return { id, text: el.textContent?.trim() ?? '' };
+      const clone = el.cloneNode(true) as HTMLElement;
+      clone.querySelectorAll('.katex-mathml').forEach((node) => node.remove());
+      const cleanText = (clone.textContent ?? '').replace(/\s+/g, ' ').trim();
+      return { id, text: cleanText };
     });
     setHeadings(extracted);
 
@@ -160,14 +168,36 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const openMathTopic = (topicId?: string) => {
+    if (topicId && MATH_TOPICS.some((t) => t.id === topicId)) {
+      setActiveMathTopicId(topicId);
+    }
+    setSection('math');
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const toPersianDigits = (n: number) => n.toLocaleString('fa-IR');
 
   const proseSizeClass =
     fontSize === 'sm'
-      ? 'text-[15.5px]'
+      ? 'text-[14.5px]'
       : fontSize === 'lg'
-      ? 'text-[19px]'
-      : 'text-[17px]';
+      ? 'text-[17.5px]'
+      : 'text-[15.5px]';
+
+  const renderBidiTitle = (title: string) => {
+    const parts = title.split(/(\([A-Za-z0-9\s\-]+\))/g);
+    return parts.map((part, idx) =>
+      /^\([A-Za-z0-9\s\-]+\)$/.test(part) ? (
+        <span key={idx} dir="ltr" className="inline-block">
+          {part}
+        </span>
+      ) : (
+        <React.Fragment key={idx}>{part}</React.Fragment>
+      )
+    );
+  };
 
   const SidebarList = (
     <nav aria-label="فهرست درس‌ها" className="space-y-6 py-1">
@@ -175,11 +205,11 @@ export default function App() {
         const groupLessons = ALL_LESSONS.filter((l) => l.groupId === group.id);
         const theme = GROUP_THEME[group.id] ?? GROUP_THEME.foundations;
         return (
-          <div key={group.id} className="space-y-1.5">
-            <div className={`px-3 text-[13px] font-bold ${theme.accentText}`}>
+          <div key={group.id} className="space-y-2">
+            <div className={`px-2 pb-0.5 text-[15px] font-extrabold leading-snug ${theme.accentText}`}>
               {group.title}
             </div>
-            <ul className="space-y-1">
+            <ul className="mr-3.5 pr-2.5 border-r-2 border-slate-200/80 space-y-1">
               {groupLessons.map((lesson) => {
                 const isActive = lesson.id === activeLesson.id;
                 return (
@@ -187,13 +217,13 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => selectLesson(lesson.id)}
-                      className={`w-full text-right px-3.5 py-2.5 rounded-lg text-[15px] transition-colors cursor-pointer ${
+                      className={`w-full text-right px-3 py-1.5 rounded-lg text-[13.5px] transition-colors cursor-pointer ${
                         isActive
                           ? theme.activeItem
                           : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
                       }`}
                     >
-                      <span className="leading-snug">{lesson.title}</span>
+                      <span className="leading-relaxed">{renderBidiTitle(lesson.title)}</span>
                     </button>
                   </li>
                 );
@@ -206,6 +236,7 @@ export default function App() {
   );
 
   return (
+    <LessonNavigationProvider goToLesson={selectLesson} goToMathTopic={openMathTopic}>
     <div dir="rtl" className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col">
       {/* Top Header Bar */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
@@ -240,11 +271,11 @@ export default function App() {
           </button>
         </div>
 
-        <nav className="flex items-center gap-2 shrink-0">
+        <nav className="flex items-center gap-2 shrink-0 flex-wrap">
           <button
             type="button"
             onClick={() => setSection('book')}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               section === 'book'
                 ? 'bg-slate-900 text-white'
                 : 'text-slate-700 hover:bg-slate-100'
@@ -255,8 +286,20 @@ export default function App() {
           </button>
           <button
             type="button"
+            onClick={() => openMathTopic()}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              section === 'math'
+                ? 'bg-indigo-600 text-white'
+                : 'bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100'
+            }`}
+          >
+            <Calculator className="w-4 h-4" />
+            <span>ریاضیات پایه</span>
+          </button>
+          <button
+            type="button"
             onClick={() => openPracticeForGroup('all')}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               section === 'exam'
                 ? 'bg-emerald-600 text-white'
                 : 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'
@@ -273,6 +316,13 @@ export default function App() {
         <main className="flex-1">
           <PracticeAndExamView initialCategory={examInitialCategory} />
         </main>
+      ) : section === 'math' ? (
+        <MathPrerequisitesView
+          activeTopicId={activeMathTopicId}
+          onSelectTopic={setActiveMathTopicId}
+          returnLessonTitle={activeLesson.title}
+          onReturnToBook={() => selectLesson(activeLesson.id)}
+        />
       ) : (
         <div className="flex-1 flex flex-col lg:flex-row">
           {/* Mobile Drawer */}
@@ -384,13 +434,13 @@ export default function App() {
                         <li key={h.id}>
                           <a
                             href={`#${h.id}`}
-                            className="group flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-blue-300 px-3.5 py-2.5 text-[15px] text-slate-700 hover:text-blue-700 transition-colors"
+                            className="group flex items-center justify-between gap-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-blue-300 px-3.5 py-2.5 text-[14.5px] text-slate-700 hover:text-blue-700 transition-colors"
                           >
                             <span className="flex items-baseline gap-2 min-w-0">
                               <span className="text-sm font-bold text-blue-600 tabular-nums shrink-0">
                                 {toPersianDigits(i + 1)}.
                               </span>
-                              <span className="truncate">{h.text}</span>
+                              <span className="leading-relaxed">{h.text}</span>
                             </span>
                             <CornerDownLeft className="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0 transition-colors" />
                           </a>
@@ -426,7 +476,7 @@ export default function App() {
                       حل نمونه سؤال‌های این بخش
                     </button>
                   </div>
-                  <ul className="list-disc pr-5 space-y-3 text-[15.5px] text-slate-700 leading-8">
+                  <ul className="list-disc pr-5 space-y-2.5 text-[15px] text-slate-700 leading-8">
                     {activeLesson.summaryPoints.map((point, idx) => (
                       <li key={idx}>{point}</li>
                     ))}
@@ -473,5 +523,6 @@ export default function App() {
         </div>
       )}
     </div>
+    </LessonNavigationProvider>
   );
 }

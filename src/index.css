@@ -23,13 +23,13 @@
 
 .lesson-prose h2 {
   color: #1e3a8a;
-  font-size: 1.375rem;
+  font-size: 1.275rem;
   line-height: 1.5;
 }
 
 .lesson-prose h3 {
   color: #0f766e;
-  font-size: 1.15rem;
+  font-size: 1.08rem;
   line-height: 1.5;
 }
 
@@ -50,11 +50,11 @@
 .katex {
   direction: ltr;
   unicode-bidi: isolate;
-  font-size: 1.18em;
+  font-size: 1.11em;
   color: #0f172a;
 }
 
 .katex-display > .katex {
-  font-size: 1.34em;
+  font-size: 1.26em;
   line-height: 1.6;
 }

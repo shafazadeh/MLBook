@@ -175,7 +175,7 @@ export const part1Lessons: Lesson[] = [
 
         <LearningTypesDiagram />
 
-        <div className="rounded-xl border border-stone-200 bg-white p-5 text-[16px] text-stone-700 leading-8">
+        <div className="rounded-xl border border-stone-200 bg-white p-5 text-[15px] text-stone-700 leading-8">
           <strong>جمع‌بندی تفاوت کلیدی:</strong> در رگرسیون به دنبال پیدا کردن رابطه‌ای هستیم که یک <em>عدد پیوسته</em> تولید کند؛ در دسته‌بندی به دنبال <em>مرز تصمیم</em> برای جدا کردن کلاس‌های گسسته با کمک برچسب‌ها هستیم؛ و در خوشه‌بندی بدون هیچ برچسبی، نقاط نزدیک در <em>فضای ویژگی</em> را در یک گروه قرار می‌دهیم.
         </div>
       </div>
