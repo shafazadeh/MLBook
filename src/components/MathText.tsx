@@ -22,7 +22,7 @@ export const InlineMath: React.FC<MathProps> = ({ math, className = '' }) => {
   return (
     <span
       dir="ltr"
-      className={`inline-block align-baseline mx-0.5 ${className}`}
+      className={`inline-block align-baseline mx-1.5 px-0.5 text-slate-950 ${className}`}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
@@ -46,14 +46,14 @@ export const MathBlock: React.FC<MathProps & { caption?: string }> = ({
   }, [math]);
 
   return (
-    <figure className={`my-6 rounded-xl bg-white border border-stone-200/90 px-4 py-4 ${className}`}>
+    <figure className={`my-6 rounded-xl bg-white border border-slate-200 px-5 py-5 ${className}`}>
       <div
         dir="ltr"
-        className="overflow-x-auto text-center text-stone-900"
+        className="overflow-x-auto text-center text-slate-950"
         dangerouslySetInnerHTML={{ __html: html }}
       />
       {caption && (
-        <figcaption className="mt-2 text-center text-xs text-stone-500">
+        <figcaption className="mt-3 text-center text-[15px] text-slate-600">
           {caption}
         </figcaption>
       )}

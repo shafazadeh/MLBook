@@ -78,6 +78,11 @@ export const part3Lessons: Lesson[] = [
         </p>
       </div>
     ),
+    summaryPoints: [
+      <>در رگرسیون چندمتغیره با <InlineMath math="n" /> ویژگی، مجموعاً <InlineMath math="n+1" /> پارامتر داریم و اندیس <InlineMath math="x_j^{(i)}" /> به ویژگی <InlineMath math="j" />-ام نمونه <InlineMath math="i" />-ام اشاره می‌کند.</>,
+      <>با تعریف ویژگی ثابت <InlineMath math="x_0 = 1" />، فرمول جمعی <InlineMath math="\theta_0 + \theta_1 x_1 + \dots + \theta_n x_n" /> به ضرب داخلی برداری <InlineMath math="\theta^T x" /> تبدیل می‌شود.</>,
+      <>ساختار تابع هزینه و قانون به‌روزرسانی Gradient Descent در حالت چندمتغیره دقیقاً مشابه حالت تک‌متغیره باقی می‌ماند.</>,
+    ],
   },
   {
     id: 'gradient-descent-in-practice',
@@ -147,6 +152,11 @@ export const part3Lessons: Lesson[] = [
         </ul>
       </div>
     ),
+    summaryPoints: [
+      <>اختلاف زیاد مقیاس ویژگی‌ها باعث کشیدگی کانتورهای تابع هزینه و کندی شدید مسیر Gradient Descent می‌شود.</>,
+      <>با نرمال‌سازی میانگین <InlineMath math="x'_j = \frac{x_j - \mu_j}{s_j}" /> تمام ویژگی‌ها حول صفر و در یک مقیاس هم‌تراز قرار می‌گیرند.</>,
+      <>رسم نمودار هزینه <InlineMath math="J(\theta)" /> در طول تکرارها بهترین راه برای تشخیص همگرایی یا بیش‌ازحد بزرگ بودن <InlineMath math="\alpha" /> است.</>,
+    ],
   },
   {
     id: 'polynomial-regression',
@@ -201,6 +211,12 @@ export const part3Lessons: Lesson[] = [
         <PolynomialPlot />
       </div>
     ),
+    summaryPoints: [
+      <>با مهندسی ویژگی (مثل ساخت مساحت یا توان‌های <InlineMath math="x^2, x^3" />) می‌توان روابط غیرخطی را با همان ساختار خطی مدل کرد.</>,
+      <>چندجمله‌ای درجه <InlineMath math="M" /> نسبت به ورودی <InlineMath math="x" /> غیرخطی است، اما نسبت به پارامترهای <InlineMath math="\theta" /> همچنان خطی باقی می‌ماند.</>,
+      <>به دلیل رشد سریع توان‌های بالاتر (<InlineMath math="x^2, x^3" />)، استفاده از Feature Scaling در رگرسیون چندجمله‌ای اهمیت دوچندان دارد.</>,
+      <>تبدیل‌هایی مثل <InlineMath math="\sqrt{x}" /> نوعی Feature Transformation معتبر و خطی در پارامترها هستند، اما چندجمله‌ای معمولی به شمار نمی‌آیند.</>,
+    ],
   },
   {
     id: 'normal-equation',
@@ -292,5 +308,10 @@ export const part3Lessons: Lesson[] = [
         </p>
       </div>
     ),
+    summaryPoints: [
+      <>معادله نرمال <InlineMath math="\theta = (X^T X)^{-1} X^T y" /> از صفر قرار دادن گرادیان ماتریسی تابع هزینه و در یک گام تحلیلی به دست می‌آید.</>,
+      <>این فرمول تنها در صورتی قابل استفاده است که ماتریس <InlineMath math="X^T X" /> معکوس‌پذیر (دترمینان مخالف صفر) باشد.</>,
+      <>معادله نرمال نیازی به انتخاب <InlineMath math="\alpha" /> و Feature Scaling ندارد، اما برای تعداد ویژگی‌های بسیار زیاد (<InlineMath math="n > 10{,}000" />) کند است.</>,
+    ],
   },
 ];

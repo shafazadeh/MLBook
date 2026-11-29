@@ -6,6 +6,7 @@ export interface Lesson {
   title: string;
   groupId: string;
   content: () => React.ReactNode;
+  summaryPoints: React.ReactNode[];
 }
 
 export interface LessonGroup {

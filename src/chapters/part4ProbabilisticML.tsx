@@ -49,7 +49,7 @@ export const part4Lessons: Lesson[] = [
             <strong>درستنمایی (Likelihood):</strong> آزمایش قبلاً انجام شده و داده‌ها <em>ثابت و قطعی</em> در دست ما هستند؛ اما پارامتر <InlineMath math="\theta" /> مجهول است! در اینجا تابع درستنمایی <InlineMath math="L(\theta)" /> را تعریف می‌کنیم تا بسنجیم برای مقادیر مختلف <InlineMath math="\theta" />، داده‌های مشاهده‌شده چقدر محتمل و سازگار بوده‌اند (داده ثابت است، پارامتر متغیر).
           </li>
         </ul>
-        <div className="rounded-xl border border-stone-200 bg-white p-4 text-sm text-stone-800 leading-7">
+        <div className="rounded-xl border border-stone-200 bg-white p-5 text-[16px] text-stone-800 leading-8">
           <strong>هشدار علمی مهم:</strong> درستنمایی (<InlineMath math="L(\theta)" />) را به عنوان «احتمال درست بودن پارامتر <InlineMath math="\theta" />» تفسیر نکنید! جمع مقادیر <InlineMath math="L(\theta)" /> روی همه <InlineMath math="\theta" /> ها لزوماً برابر ۱ نمی‌شود؛ درستنمایی فقط نشان می‌دهد <em>اگر</em> مقدار پارامتر برابر <InlineMath math="\theta" /> باشد، شانس تولید شدن داده‌های فعلی چقدر بوده است.
         </div>
 
@@ -126,6 +126,12 @@ export const part4Lessons: Lesson[] = [
         </p>
       </div>
     ),
+    summaryPoints: [
+      <>در احتمال، پارامتر ثابت و داده متغیر است؛ اما در درستنمایی (Likelihood)، داده مشاهده‌شده ثابت است و به دنبال بهترین پارامتر هستیم.</>,
+      <>درستنمایی هرگز به معنای احتمال درست بودن پارامتر نیست، بلکه سازگاری داده‌های مشاهده‌شده با آن پارامتر را می‌سنجد.</>,
+      <>تخمین بیشینه درستنمایی (MLE) پارامتری را انتخاب می‌کند که <InlineMath math="L(\theta)" /> را بیشینه کند (مثل <InlineMath math="\hat{\theta}=0.75" /> برای ۳ شیر و ۱ خط).</>,
+      <>لگاریتم درستنمایی (<InlineMath math="\ell(\theta)=\log L(\theta)" />) جای قله را حفظ می‌کند، ضرب را به جمع تبدیل کرده و مانع خطای Underflow می‌شود.</>,
+    ],
   },
   {
     id: 'probabilistic-linear-regression',
@@ -233,6 +239,12 @@ export const part4Lessons: Lesson[] = [
         <ConditionalGaussianRegressionPlot />
       </div>
     ),
+    summaryPoints: [
+      <>توزیع گوسی با میانگین <InlineMath math="\mu" /> (مرکز قله) و انحراف معیار <InlineMath math="\sigma" /> (پهنای زنگوله) مشخص می‌شود و مساحت کل زیر آن برابر ۱ است.</>,
+      <>مقدار <InlineMath math="p(z)" /> در تابع پیوسته «چگالی احتمال» است، نه خود احتمال؛ احتمال واقعی از مساحت زیر منحنی در یک بازه به دست می‌آید.</>,
+      <>در مدل احتمالاتی رگرسیون فرض می‌کنیم <InlineMath math="y^{(i)} = \theta^T x^{(i)} + \epsilon^{(i)}" /> که نویز <InlineMath math="\epsilon^{(i)}" /> دارای توزیع مستقل <InlineMath math="\mathcal{N}(0, \sigma^2)" /> است.</>,
+      <>در نتیجه، خروجی شرطی دارای توزیع گوسی <InlineMath math="y^{(i)} \mid x^{(i)}; \theta \sim \mathcal{N}(\theta^T x^{(i)}, \sigma^2)" /> است که مرکز آن روی خط رگرسیون قرار دارد.</>,
+    ],
   },
   {
     id: 'why-least-squares',
@@ -305,10 +317,15 @@ export const part4Lessons: Lesson[] = [
 
         <LeastSquaresEquivPlot />
 
-        <div className="rounded-xl border border-stone-200 bg-white p-4 text-sm text-stone-800 leading-7">
+        <div className="rounded-xl border border-stone-200 bg-white p-5 text-[16px] text-stone-800 leading-8">
           <strong>نکته علمی و محدوده اعتبار این نتیجه:</strong> این هم‌ارزی زیبا میان کمینه‌سازی مربعات خطا و بیشینه‌سازی درستنمایی <em>فقط تحت مفروضات مشخصی</em> برقرار است: اینکه خطاها مستقل و هم‌توزیع (IID) باشند، میانگین صفر و واریانس ثابت داشته باشند و از <strong>توزیع گوسی</strong> پیروی کنند. اگر در یک مسئله دیگر فرض کنیم خطاها توزیع لاپلاس دارند (به‌جای توان دو، قدر مطلق در نما ظاهر می‌شود) یا مسئله دسته‌بندی برنولی است، دیگر تابع هزینه مربعات خطا به دست نمی‌آید و نباید این نتیجه را بدون شرط به همه مدل‌های آماری تعمیم داد.
         </div>
       </div>
     ),
+    summaryPoints: [
+      <>با گرفتن لگاریتم از درستنمایی گوسی، جمله اول به <InlineMath math="\theta" /> وابسته نیست و جمله دوم منفی مجموع مربعات خطاست.</>,
+      <>بنابراین برای واریانس ثابت <InlineMath math="\sigma^2" />، بیشینه‌سازی Log-Likelihood دقیقاً معادل کمینه‌سازی تابع هزینه <InlineMath math="J(\theta)" /> است.</>,
+      <>این هم‌ارزی تنها تحت مفروضات نویز گوسی مستقل با میانگین صفر و واریانس مشترک برقرار است و در مدل‌های دیگر لزوماً صادق نیست.</>,
+    ],
   },
 ];

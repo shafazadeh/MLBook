@@ -3,7 +3,8 @@
 
 @layer base {
   html {
-    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    font-family: "Plus Jakarta Sans", "Vazirmatn", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
     scroll-behavior: smooth;
   }
 
@@ -20,18 +21,40 @@
   font-variant-numeric: tabular-nums;
 }
 
+.lesson-prose h2 {
+  color: #1e3a8a;
+  font-size: 1.375rem;
+  line-height: 1.5;
+}
+
+.lesson-prose h3 {
+  color: #0f766e;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.lesson-prose ul li::marker {
+  color: #2563eb;
+}
+
 .katex-display {
   direction: ltr;
   unicode-bidi: isolate;
   overflow-x: auto;
   overflow-y: hidden;
-  padding-top: 0.35rem;
-  padding-bottom: 0.35rem;
-  margin: 1rem 0;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+  margin: 0.5rem 0;
 }
 
 .katex {
   direction: ltr;
   unicode-bidi: isolate;
-  font-size: 1.05em;
+  font-size: 1.18em;
+  color: #0f172a;
+}
+
+.katex-display > .katex {
+  font-size: 1.34em;
+  line-height: 1.6;
 }
