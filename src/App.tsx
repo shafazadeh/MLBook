@@ -4,6 +4,7 @@ import {
   X,
   ChevronRight,
   ChevronLeft,
+  ChevronDown,
   BookOpen,
   ClipboardCheck,
   PanelRightClose,
@@ -57,6 +58,56 @@ const GROUP_THEME: Record<
     activeItem: 'bg-violet-600 text-white font-semibold',
     nextBtn: 'bg-violet-600 hover:bg-violet-700 text-white',
   },
+  'perceptron-theory': {
+    accentText: 'text-cyan-700',
+    activeItem: 'bg-cyan-600 text-white font-semibold',
+    nextBtn: 'bg-cyan-600 hover:bg-cyan-700 text-white',
+  },
+  'bayesian-density': {
+    accentText: 'text-amber-700',
+    activeItem: 'bg-amber-600 text-white font-semibold',
+    nextBtn: 'bg-amber-600 hover:bg-amber-700 text-white',
+  },
+  'regression-deep-dive': {
+    accentText: 'text-rose-700',
+    activeItem: 'bg-rose-600 text-white font-semibold',
+    nextBtn: 'bg-rose-600 hover:bg-rose-700 text-white',
+  },
+  'basis-regularization-bias-variance': {
+    accentText: 'text-emerald-700',
+    activeItem: 'bg-emerald-600 text-white font-semibold',
+    nextBtn: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+  },
+  'probabilistic-regression-bayesian': {
+    accentText: 'text-indigo-700',
+    activeItem: 'bg-indigo-600 text-white font-semibold',
+    nextBtn: 'bg-indigo-600 hover:bg-indigo-700 text-white',
+  },
+  'linear-classifiers-perceptron-lda': {
+    accentText: 'text-fuchsia-700',
+    activeItem: 'bg-fuchsia-600 text-white font-semibold',
+    nextBtn: 'bg-fuchsia-600 hover:bg-fuchsia-700 text-white',
+  },
+  'svm-and-kernel-methods': {
+    accentText: 'text-orange-700',
+    activeItem: 'bg-orange-600 text-white font-semibold',
+    nextBtn: 'bg-orange-600 hover:bg-orange-700 text-white',
+  },
+  'decision-trees': {
+    accentText: 'text-green-700',
+    activeItem: 'bg-green-600 text-white font-semibold',
+    nextBtn: 'bg-green-600 hover:bg-green-700 text-white',
+  },
+  'instance-based': {
+    accentText: 'text-purple-700',
+    activeItem: 'bg-purple-600 text-white font-semibold',
+    nextBtn: 'bg-purple-600 hover:bg-purple-700 text-white',
+  },
+  'feature-selection': {
+    accentText: 'text-pink-700',
+    activeItem: 'bg-pink-600 text-white font-semibold',
+    nextBtn: 'bg-pink-600 hover:bg-pink-700 text-white',
+  },
 };
 
 export default function App() {
@@ -91,6 +142,10 @@ export default function App() {
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [headings, setHeadings] = useState<HeadingItem[]>([]);
   const [readMinutes, setReadMinutes] = useState<number>(5);
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>(() => {
+    const initialLesson = ALL_LESSONS.find((l) => l.id === activeId) ?? ALL_LESSONS[0];
+    return { [initialLesson.groupId]: true };
+  });
 
   const contentTopRef = useRef<HTMLDivElement>(null);
   const articleBodyRef = useRef<HTMLDivElement>(null);
@@ -102,6 +157,12 @@ export default function App() {
     currentIndex < ALL_LESSONS.length - 1 ? ALL_LESSONS[currentIndex + 1] : null;
 
   const groupTheme = GROUP_THEME[activeLesson.groupId] ?? GROUP_THEME.foundations;
+
+  useEffect(() => {
+    setExpandedGroups((prev) =>
+      prev[activeLesson.groupId] ? prev : { ...prev, [activeLesson.groupId]: true }
+    );
+  }, [activeLesson.groupId]);
 
   useEffect(() => {
     try {
@@ -199,39 +260,102 @@ export default function App() {
     );
   };
 
+  const toggleGroup = (groupId: string) => {
+    setExpandedGroups((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
+  };
+
+  const allGroupsExpanded = LESSON_GROUPS.every((g) => Boolean(expandedGroups[g.id]));
+
+  const toggleAllGroups = () => {
+    if (allGroupsExpanded) {
+      setExpandedGroups({});
+    } else {
+      const next: Record<string, boolean> = {};
+      LESSON_GROUPS.forEach((g) => {
+        next[g.id] = true;
+      });
+      setExpandedGroups(next);
+    }
+  };
+
   const SidebarList = (
-    <nav aria-label="فهرست درس‌ها" className="space-y-6 py-1">
-      {LESSON_GROUPS.map((group) => {
-        const groupLessons = ALL_LESSONS.filter((l) => l.groupId === group.id);
-        const theme = GROUP_THEME[group.id] ?? GROUP_THEME.foundations;
-        return (
-          <div key={group.id} className="space-y-2">
-            <div className={`px-2 pb-0.5 text-[15px] font-extrabold leading-snug ${theme.accentText}`}>
-              {group.title}
+    <nav aria-label="فهرست درس‌ها" className="space-y-3 py-1">
+      <div className="flex items-center justify-between gap-2 px-1 pb-2 border-b border-slate-100">
+        <span className="text-xs font-semibold text-slate-500">
+          فصل‌های کتاب ({toPersianDigits(LESSON_GROUPS.length)} بخش)
+        </span>
+        <button
+          type="button"
+          onClick={toggleAllGroups}
+          className="text-xs font-semibold text-blue-700 hover:text-blue-900 hover:bg-blue-50 px-2 py-1 rounded-md transition-colors cursor-pointer"
+        >
+          {allGroupsExpanded ? 'جمع کردن همه' : 'باز کردن همه'}
+        </button>
+      </div>
+
+      <div className="space-y-2.5">
+        {LESSON_GROUPS.map((group) => {
+          const groupLessons = ALL_LESSONS.filter((l) => l.groupId === group.id);
+          const theme = GROUP_THEME[group.id] ?? GROUP_THEME.foundations;
+          const isExpanded = Boolean(expandedGroups[group.id]);
+          const hasActiveLesson = activeLesson.groupId === group.id;
+
+          return (
+            <div
+              key={group.id}
+              className={`rounded-xl border transition-colors ${
+                hasActiveLesson
+                  ? 'border-slate-300 bg-slate-50/60'
+                  : 'border-slate-200/80 bg-white'
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => toggleGroup(group.id)}
+                aria-expanded={isExpanded}
+                className="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-right rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
+              >
+                <span className={`text-[14.5px] font-extrabold leading-snug ${theme.accentText}`}>
+                  {group.title}
+                </span>
+                <span className="flex items-center gap-1.5 shrink-0 text-slate-400">
+                  <span className="text-[11px] font-semibold tabular-nums text-slate-500">
+                    {toPersianDigits(groupLessons.length)}
+                  </span>
+                  {isExpanded ? (
+                    <ChevronDown className="w-4 h-4 text-slate-500" />
+                  ) : (
+                    <ChevronLeft className="w-4 h-4 text-slate-400" />
+                  )}
+                </span>
+              </button>
+
+              {isExpanded && (
+                <ul className="px-2.5 pb-2.5 pt-1 mr-2 border-r-2 border-slate-200/80 space-y-1">
+                  {groupLessons.map((lesson) => {
+                    const isActive = lesson.id === activeLesson.id;
+                    return (
+                      <li key={lesson.id}>
+                        <button
+                          type="button"
+                          onClick={() => selectLesson(lesson.id)}
+                          className={`w-full text-right px-3 py-1.5 rounded-lg text-[13.5px] transition-colors cursor-pointer ${
+                            isActive
+                              ? theme.activeItem
+                              : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                          }`}
+                        >
+                          <span className="leading-relaxed">{renderBidiTitle(lesson.title)}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
             </div>
-            <ul className="mr-3.5 pr-2.5 border-r-2 border-slate-200/80 space-y-1">
-              {groupLessons.map((lesson) => {
-                const isActive = lesson.id === activeLesson.id;
-                return (
-                  <li key={lesson.id}>
-                    <button
-                      type="button"
-                      onClick={() => selectLesson(lesson.id)}
-                      className={`w-full text-right px-3 py-1.5 rounded-lg text-[13.5px] transition-colors cursor-pointer ${
-                        isActive
-                          ? theme.activeItem
-                          : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
-                      }`}
-                    >
-                      <span className="leading-relaxed">{renderBidiTitle(lesson.title)}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </nav>
   );
 

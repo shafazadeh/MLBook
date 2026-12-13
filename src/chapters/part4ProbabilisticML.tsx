@@ -2,6 +2,7 @@ import React from 'react';
 import { Lesson } from './types';
 import { InlineMath, MathBlock } from '../components/MathText';
 import { MathHint } from '../components/MathHint';
+import { CheatSheetCardDeck } from '../components/CheatSheetCardDeck';
 import { LikelihoodCoinPlot } from '../components/diagrams/LikelihoodCoinPlot';
 import {
   GaussianDistPlot,
@@ -449,6 +450,102 @@ export const part4Lessons: Lesson[] = [
       <>با گرفتن لگاریتم از درستنمایی گوسی، جمله اول به <InlineMath math="\theta" /> وابسته نیست و جمله دوم منفی مجموع مربعات خطاست.</>,
       <>بنابراین برای واریانس ثابت <InlineMath math="\sigma^2" />، بیشینه‌سازی Log-Likelihood دقیقاً معادل کمینه‌سازی تابع هزینه <InlineMath math="J(\theta)" /> است.</>,
       <>این هم‌ارزی تنها تحت مفروضات نویز گوسی مستقل با میانگین صفر و واریانس مشترک برقرار است و در مدل‌های دیگر لزوماً صادق نیست.</>,
+    ],
+  },
+  {
+    id: 'probabilistic-ml-cheat-sheet',
+    number: 104,
+    title: 'Cheat Sheet: برگه تقلب تفسیر احتمالاتی، درستنمایی (MLE) و گاوسی',
+    groupId: 'probabilistic-ml',
+    content: () => (
+      <div className="space-y-6 text-stone-800 leading-8">
+        <div className="rounded-xl border border-violet-200 bg-violet-50/70 p-4 text-[15px] text-violet-950 leading-7">
+          <strong>مرور سریع فصل چهارم (درس‌های ۱۲ تا ۱۴):</strong> تفاوت Probability و Likelihood، برآورد MLE و Log-Likelihood، کالبدشکافی PDF توزیع گوسی و اثبات هم‌ارزی MLE با Least Squares.
+        </div>
+
+        <div className="rounded-xl border-2 border-violet-300 bg-white p-5 space-y-2 shadow-xs">
+          <div className="font-bold text-violet-900 text-base">ایده طلایی کل فصل</div>
+          <p className="text-[15px]">
+            انتخاب توان دو خطا در رگرسیون خطی تصادفی نیست! اگر خروجی با نویز <strong>مستقل و هم‌توزیع (IID) گوسی</strong> با میانگین صفر و واریانس ثابت مدل شود، بیشینه‌سازی لگاریتم درستنمایی دقیقاً معادل کمینه‌سازی <InlineMath math="J(\theta)" /> می‌شود.
+          </p>
+        </div>
+
+        <h2 className="text-xl font-bold text-stone-900 pt-2">
+          ۱. جدول جامع فرمول‌های احتمال و رگرسیون گوسی
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse border border-slate-200 rounded-lg overflow-hidden">
+            <thead className="bg-slate-100 text-slate-800">
+              <tr>
+                <th className="border border-slate-200 px-3 py-2 text-right">مفهوم</th>
+                <th className="border border-slate-200 px-3 py-2 text-right">فرمول کلیدی</th>
+                <th className="border border-slate-200 px-3 py-2 text-right">نکته تحلیلی</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">درستنمایی سکه (برنولی)</td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="L(\theta) = \theta^k (1-\theta)^{m-k} \implies \hat{\theta}_{\text{MLE}} = \frac{k}{m}" /></td>
+                <td className="border border-slate-200 px-3 py-2">برای ۳ شیر و ۱ خط: <InlineMath math="L(\theta)=\theta^3(1-\theta)" /> و <InlineMath math="\hat{\theta}=0.75" /></td>
+              </tr>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">لگاریتم درستنمایی شرطی</td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="\ell(\theta) = \log \prod_{i=1}^m p(y^{(i)}|x^{(i)};\theta) = \sum_{i=1}^m \log p(y^{(i)}|x^{(i)};\theta)" /></td>
+                <td className="border border-slate-200 px-3 py-2">ضرب را به جمع می‌برد و مانع Numerical Underflow می‌شود</td>
+              </tr>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">چگالی گوسی (PDF)</td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="p(z) = \frac{1}{\sigma\sqrt{2\pi}}\exp\!\left(-\frac{(z-\mu)^2}{2\sigma^2}\right)" /></td>
+                <td className="border border-slate-200 px-3 py-2">ضریب اول مساحت کل را ۱ می‌کند؛ <InlineMath math="p(z)" /> می‌تواند بزرگ‌تر از ۱ هم باشد</td>
+              </tr>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">مدل نویزدار رگرسیون</td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="y^{(i)} = \theta^T x^{(i)} + \epsilon^{(i)},\quad \epsilon^{(i)} \stackrel{\text{iid}}{\sim}\mathcal{N}(0,\sigma^2)" /></td>
+                <td className="border border-slate-200 px-3 py-2">پس <InlineMath math="y^{(i)}\mid x^{(i)};\theta \sim \mathcal{N}(\theta^T x^{(i)}, \sigma^2)" /></td>
+              </tr>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">Log-Likelihood رگرسیون</td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="\ell(\theta) = m\log\frac{1}{\sigma\sqrt{2\pi}} - \frac{1}{2\sigma^2}\sum_{i=1}^m(y^{(i)}-\theta^Tx^{(i)})^2" /></td>
+                <td className="border border-slate-200 px-3 py-2">جمله اول ثابت است و بیشینه کردن جمله دوم معادل <InlineMath math="\arg\min_\theta J(\theta)" /> است</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <CheatSheetCardDeck
+          cards={[
+            {
+              id: 'pr-1',
+              category: 'مبانی احتمال',
+              title: 'Probability در برابر Likelihood',
+              summary: 'در Probability پارامتر ثابت است و احتمال داده‌های ممکن را می‌پرسیم؛ در Likelihood داده ثابت است و سازگاری پارامترهای مختلف را می‌سنجیم.',
+              examTip: 'درستنمایی L(θ) احتمال درست بودن θ نیست و جمعش روی θ برابر ۱ نمی‌شود!',
+            },
+            {
+              id: 'pr-2',
+              category: 'بهینه‌سازی آماری',
+              title: 'تفاوت max و arg max + صعودی بودن log',
+              summary: 'در ML دنبال مکان قله یعنی خود θ هستیم (arg max). چون log اکیداً صعودی است، مکان قله در L(θ) و ℓ(θ) یکسان می‌ماند.',
+            },
+            {
+              id: 'pr-3',
+              category: 'مدل گوسی',
+              title: 'چرا میانگین نویز صفر و توزیعش گوسی است؟',
+              summary: 'طبق قضیه حد مرکزی جمع عوامل مستقل کوچک گوسی می‌شود؛ هر سوگیری ثابتی در نویز نیز جذب عرض از مبدأ θ₀ می‌شود تا میانگین نویز صفر بماند.',
+            },
+            {
+              id: 'pr-4',
+              category: 'حدود اعتبار',
+              title: 'چه زمانی MLE معادل Least Squares نیست؟',
+              summary: 'این هم‌ارزی مشروط به نویز IID گوسی با واریانس ثابت است؛ در نویز لاپلاس تابع هزینه قدر مطلق (MAE) و در برنولی Cross-Entropy به دست می‌آید.',
+            },
+          ]}
+        />
+      </div>
+    ),
+    summaryPoints: [
+      <>در Likelihood داده ثابت و پارامتر متغیر است؛ با گرفتن لگاریتم (<InlineMath math="\ell(\theta)" />) مکان قله حفظ شده و از Underflow جلوگیری می‌شود.</>,
+      <>تحت مدل <InlineMath math="y^{(i)} = \theta^T x^{(i)} + \epsilon^{(i)}" /> با <InlineMath math="\epsilon^{(i)} \stackrel{\text{iid}}{\sim} \mathcal{N}(0, \sigma^2)" />، برآورد MLE دقیقاً کمینه‌کننده تابع هزینه مربعات خطاست.</>,
     ],
   },
 ];

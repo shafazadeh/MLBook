@@ -48,6 +48,46 @@ const GROUP_ACCENT: Record<CategoryFilter, { activeBtn: string; labelText: strin
     activeBtn: 'bg-violet-600 border-violet-600 text-white',
     labelText: 'text-violet-700',
   },
+  'perceptron-theory': {
+    activeBtn: 'bg-cyan-600 border-cyan-600 text-white',
+    labelText: 'text-cyan-700',
+  },
+  'bayesian-density': {
+    activeBtn: 'bg-amber-600 border-amber-600 text-white',
+    labelText: 'text-amber-700',
+  },
+  'regression-deep-dive': {
+    activeBtn: 'bg-rose-600 border-rose-600 text-white',
+    labelText: 'text-rose-700',
+  },
+  'basis-regularization-bias-variance': {
+    activeBtn: 'bg-emerald-600 border-emerald-600 text-white',
+    labelText: 'text-emerald-700',
+  },
+  'probabilistic-regression-bayesian': {
+    activeBtn: 'bg-indigo-600 border-indigo-600 text-white',
+    labelText: 'text-indigo-700',
+  },
+  'linear-classifiers-perceptron-lda': {
+    activeBtn: 'bg-fuchsia-600 border-fuchsia-600 text-white',
+    labelText: 'text-fuchsia-700',
+  },
+  'svm-and-kernel-methods': {
+    activeBtn: 'bg-orange-600 border-orange-600 text-white',
+    labelText: 'text-orange-700',
+  },
+  'decision-trees': {
+    activeBtn: 'bg-green-600 border-green-600 text-white',
+    labelText: 'text-green-700',
+  },
+  'instance-based': {
+    activeBtn: 'bg-purple-600 border-purple-600 text-white',
+    labelText: 'text-purple-700',
+  },
+  'feature-selection': {
+    activeBtn: 'bg-pink-600 border-pink-600 text-white',
+    labelText: 'text-pink-700',
+  },
 };
 
 export const PracticeAndExamView: React.FC<PracticeAndExamViewProps> = ({

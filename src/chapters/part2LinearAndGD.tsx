@@ -2,6 +2,7 @@ import React from 'react';
 import { Lesson } from './types';
 import { InlineMath, MathBlock } from '../components/MathText';
 import { MathHint } from '../components/MathHint';
+import { CheatSheetCardDeck } from '../components/CheatSheetCardDeck';
 import { LinearHypothesisPlot } from '../components/diagrams/LinearHypothesisPlot';
 import {
   CostFunctionSyncedPlot,
@@ -419,6 +420,122 @@ export const part2Lessons: Lesson[] = [
       <>یک Epoch یعنی یک بار عبور کامل از کل دیتاست و هر Iteration معادل یک بار به‌روزرسانی پارامترهاست.</>,
       <>مسیر SGD به دلیل اتکا به تک‌نمونه‌ها نوسان دارد و در نزدیکی کمینه نیز همچنان می‌چرخد، ولی در دیتاست‌های بزرگ بسیار سریع‌تر است.</>,
       <>بُر زدن تصادفی ترتیب نمونه‌ها پیش از هر Epoch از انحراف الگوریتم SGD به سمت ترتیب خاص داده‌ها جلوگیری می‌کند.</>,
+    ],
+  },
+  {
+    id: 'linear-gd-cheat-sheet',
+    number: 102,
+    title: 'Cheat Sheet: برگه تقلب رگرسیون خطی و کاهش گرادیان',
+    groupId: 'linear-gd',
+    content: () => (
+      <div className="space-y-6 text-stone-800 leading-8">
+        <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-4 text-[15px] text-sky-950 leading-7">
+          <strong>مرور سریع فصل دوم (درس‌های ۴ تا ۷):</strong> فرمول‌های تابع فرضیه، تابع هزینه میانگین نصف مربعات خطا، تحدب، مشتق‌های جزئی، به‌روزرسانی هم‌زمان و تفاوت Batch GD با SGD.
+        </div>
+
+        <h2 className="text-xl font-bold text-stone-900 pt-2">
+          ۱. جدول جامع فرمول‌های رگرسیون تک‌متغیره و Gradient Descent
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse border border-slate-200 rounded-lg overflow-hidden">
+            <thead className="bg-slate-100 text-slate-800">
+              <tr>
+                <th className="border border-slate-200 px-3 py-2 text-right">مفهوم</th>
+                <th className="border border-slate-200 px-3 py-2 text-right">فرمول دقیق</th>
+                <th className="border border-slate-200 px-3 py-2 text-right">نکته کلیدی</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">تابع فرضیه خطی</td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="h_\theta(x) = \theta_0 + \theta_1 x" /></td>
+                <td className="border border-slate-200 px-3 py-2"><InlineMath math="\theta_0" /> عرض از مبدأ و <InlineMath math="\theta_1" /> شیب خط (سوگیری استقرایی خطی)</td>
+              </tr>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">تابع هزینه (MSE/2)</td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="J(\theta_0,\theta_1) = \frac{1}{2m}\sum_{i=1}^m (h_\theta(x^{(i)}) - y^{(i)})^2" /></td>
+                <td className="border border-slate-200 px-3 py-2">تابع محدب (Convex)؛ ضریب <InlineMath math="\frac{1}{2}" /> برای ساده‌شدن توان ۲ در مشتق</td>
+              </tr>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">قانون به‌روزرسانی GD</td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="\theta_j := \theta_j - \alpha \frac{\partial J(\theta_0,\theta_1)}{\partial \theta_j}" /></td>
+                <td className="border border-slate-200 px-3 py-2">نرخ یادگیری <InlineMath math="\alpha" /> اندازه گام است؛ علامت منفی یعنی جهت کاهش شیب</td>
+              </tr>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">گرادیان <InlineMath math="\theta_0" /></td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="\frac{\partial J}{\partial \theta_0} = \frac{1}{m}\sum_{i=1}^m (h_\theta(x^{(i)}) - y^{(i)})" /></td>
+                <td className="border border-slate-200 px-3 py-2">مشتق درونی نسبت به <InlineMath math="\theta_0" /> برابر ۱ است</td>
+              </tr>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">گرادیان <InlineMath math="\theta_1" /></td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="\frac{\partial J}{\partial \theta_1} = \frac{1}{m}\sum_{i=1}^m (h_\theta(x^{(i)}) - y^{(i)}) x^{(i)}" /></td>
+                <td className="border border-slate-200 px-3 py-2">با قاعده زنجیره‌ای ضریب <InlineMath math="x^{(i)}" /> بیرون می‌آید</td>
+              </tr>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">گام SGD (تک‌نمونه)</td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="\theta_j := \theta_j - \alpha (h_\theta(x^{(i)}) - y^{(i)}) x_j^{(i)}" /></td>
+                <td className="border border-slate-200 px-3 py-2">به‌روزرسانی فوری پس از هر تک‌نمونه؛ مسیر زیگزاگی و سریع</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 className="text-xl font-bold text-stone-900 pt-2">
+          ۲. مقایسه Batch Gradient Descent و SGD
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse border border-slate-200 rounded-lg overflow-hidden">
+            <thead className="bg-slate-100 text-slate-800">
+              <tr>
+                <th className="border border-slate-200 px-3 py-2 text-right">ویژگی</th>
+                <th className="border border-slate-200 px-3 py-2 text-right">Batch GD</th>
+                <th className="border border-slate-200 px-3 py-2 text-right">Stochastic GD (SGD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td className="border border-slate-200 px-3 py-1.5 font-semibold">تعداد نمونه در هر Iteration</td><td className="border border-slate-200 px-3 py-1.5">کل <InlineMath math="m" /> نمونه</td><td className="border border-slate-200 px-3 py-1.5">فقط ۱ نمونه (پشت سر هم)</td></tr>
+              <tr><td className="border border-slate-200 px-3 py-1.5 font-semibold">تعداد Iteration در ۱ Epoch</td><td className="border border-slate-200 px-3 py-1.5">۱ گام به‌روزرسانی</td><td className="border border-slate-200 px-3 py-1.5"><InlineMath math="m" /> گام به‌روزرسانی</td></tr>
+              <tr><td className="border border-slate-200 px-3 py-1.5 font-semibold">مسیر همگرایی</td><td className="border border-slate-200 px-3 py-1.5">هموار و مستقیم عمود بر کانتورها</td><td className="border border-slate-200 px-3 py-1.5">نوسانی، زیگزاگی و چرخان دور کمینه</td></tr>
+              <tr><td className="border border-slate-200 px-3 py-1.5 font-semibold">نیاز به Shuffle</td><td className="border border-slate-200 px-3 py-1.5">ندارد (روی کل داده‌ها میانگین می‌گیرد)</td><td className="border border-slate-200 px-3 py-1.5">ضروری پیش از هر Epoch</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <CheatSheetCardDeck
+          cards={[
+            {
+              id: 'lgd-1',
+              category: 'مفاهیم پایه',
+              title: 'مسئله بدطرح و سوگیری استقرایی',
+              summary: 'از نقاط محدود نمی‌توان یک تابع پیوسته یکتا ساخت (Ill-posed)؛ پس فرض می‌کنیم رابطه خطی است (Inductive Bias).',
+            },
+            {
+              id: 'lgd-2',
+              category: 'بهینه‌سازی',
+              title: 'به‌روزرسانی هم‌زمان (Simultaneous Update)',
+              formula: '\\text{temp}_0 := \\theta_0 - \\alpha \\frac{\\partial J}{\\partial \\theta_0},\\quad \\text{temp}_1 := \\theta_1 - \\alpha \\frac{\\partial J}{\\partial \\theta_1}',
+              summary: 'هر دو پارامتر باید با مقادیر قبلی محاسبه شده و سپس هم‌زمان جایگزین شوند.',
+              examTip: 'استفاده از θ₀ جدید در محاسبه مشتق θ₁ اشتباه رایج امتحانی است!',
+            },
+            {
+              id: 'lgd-3',
+              category: 'نرخ یادگیری',
+              title: 'اثر نرخ یادگیری α',
+              summary: 'α خیلی کوچک باعث کندی همگرایی می‌شود و α خیلی بزرگ سبب پرش از کف دره (Overshooting) و واگرایی می‌گردد.',
+            },
+            {
+              id: 'lgd-4',
+              category: 'فضاهای نمودار',
+              title: 'تفاوت نمودار Hypothesis و Cost Surface',
+              summary: 'یک خط راست کامل در فضای (x,y)، معادل فقط یک نقطه روی کاسه سه‌بعدی یا نقشه کانتور در فضای (θ₀, θ₁) است.',
+            },
+          ]}
+        />
+      </div>
+    ),
+    summaryPoints: [
+      <>تابع هزینه رگرسیون خطی <InlineMath math="J(\theta_0,\theta_1)" /> محدب است و تنها یک کمینه سراسری دارد.</>,
+      <>در Gradient Descent به‌روزرسانی هم‌زمان پارامترها و انتخاب نرخ یادگیری مناسب <InlineMath math="\alpha" /> حیاتی است؛ Batch GD و SGD به ترتیب با <InlineMath math="m" /> نمونه و ۱ نمونه در هر گام حرکت می‌کنند.</>,
     ],
   },
 ];

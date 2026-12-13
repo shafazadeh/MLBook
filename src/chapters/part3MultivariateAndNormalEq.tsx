@@ -2,6 +2,7 @@ import React from 'react';
 import { Lesson } from './types';
 import { InlineMath, MathBlock } from '../components/MathText';
 import { MathHint } from '../components/MathHint';
+import { CheatSheetCardDeck } from '../components/CheatSheetCardDeck';
 import { VectorDotProductPlot } from '../components/diagrams/VectorDotProductPlot';
 import { FeatureScalingPlot } from '../components/diagrams/FeatureScalingPlot';
 import { PolynomialPlot } from '../components/diagrams/PolynomialPlot';
@@ -554,6 +555,121 @@ export const part3Lessons: Lesson[] = [
       <>این فرمول تنها زمانی یکتا و قابل محاسبه است که <InlineMath math="X^T X" /> معکوس‌پذیر باشد (بدون ویژگی تکراری و معمولاً <InlineMath math="m > n" />).</>,
       <>معادله نرمال نیازی به انتخاب نرخ یادگیری <InlineMath math="\alpha" /> یا Feature Scaling ندارد و در یک قدم جواب دقیق را می‌دهد.</>,
       <>به دلیل پیچیدگی زمانی <InlineMath math="O(n^3)" /> معکوس ماتریس، برای تعداد ویژگی‌های بسیار زیاد (<InlineMath math="n > 10{,}000" />) استفاده از Gradient Descent بسیار سریع‌تر است.</>,
+    ],
+  },
+  {
+    id: 'multivariate-normal-cheat-sheet',
+    number: 103,
+    title: 'Cheat Sheet: برگه تقلب رگرسیون چندمتغیره، Scaling و معادله نرمال',
+    groupId: 'multivariate-normal',
+    content: () => (
+      <div className="space-y-6 text-stone-800 leading-8">
+        <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-4 text-[15px] text-teal-950 leading-7">
+          <strong>مرور سریع فصل سوم (درس‌های ۸ تا ۱۱):</strong> نمادگذاری دواندیسی، ترفند <InlineMath math="x_0=1" />، مقیاس‌بندی ویژگی‌ها، رگرسیون چندجمله‌ای و استخراج/کاربرد معادله نرمال.
+        </div>
+
+        <h2 className="text-xl font-bold text-stone-900 pt-2">
+          ۱. برگه فرمول‌های کلیدی فصل سوم
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse border border-slate-200 rounded-lg overflow-hidden">
+            <thead className="bg-slate-100 text-slate-800">
+              <tr>
+                <th className="border border-slate-200 px-3 py-2 text-right">مفهوم</th>
+                <th className="border border-slate-200 px-3 py-2 text-right">فرمول و ابعاد</th>
+                <th className="border border-slate-200 px-3 py-2 text-right">توضیح</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">نمایش برداری فرضیه</td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="h_\theta(x) = \theta^T x = \sum_{j=0}^n \theta_j x_j" /></td>
+                <td className="border border-slate-200 px-3 py-2"><InlineMath math="\theta, x \in \mathbb{R}^{n+1}" /> با قرارداد ثابت <InlineMath math="x_0 = 1" /></td>
+              </tr>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">گرادیان چندمتغیره</td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="\theta_j := \theta_j - \frac{\alpha}{m}\sum_{i=1}^m (h_\theta(x^{(i)}) - y^{(i)}) x_j^{(i)}" /></td>
+                <td className="border border-slate-200 px-3 py-2">به‌روزرسانی هم‌زمان برای <InlineMath math="j=0, 1, \dots, n" /></td>
+              </tr>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">مقیاس‌بندی (Feature Scaling)</td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="x_j' = \frac{x_j - \mu_j}{s_j}" /></td>
+                <td className="border border-slate-200 px-3 py-2"><InlineMath math="s_j" /> دامنه (<InlineMath math="\max-\min" />) یا انحراف معیار <InlineMath math="\sigma_j" /> (بدون تغییر <InlineMath math="x_0=1" />)</td>
+              </tr>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">چندجمله‌ای درجه <InlineMath math="M" /></td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="h_\theta(x) = \sum_{j=0}^M \theta_j x^j" /></td>
+                <td className="border border-slate-200 px-3 py-2">نسبت به <InlineMath math="x" /> غیرخطی ولی نسبت به <InlineMath math="\theta" /> خطی و محدب</td>
+              </tr>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">هزینه ماتریسی</td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="J(\theta) = \frac{1}{2m}(X\theta - y)^T(X\theta - y)" /></td>
+                <td className="border border-slate-200 px-3 py-2"><InlineMath math="X \in \mathbb{R}^{m \times (n+1)}" /> (ماتریس طراحی) و <InlineMath math="y \in \mathbb{R}^{m \times 1}" /></td>
+              </tr>
+              <tr>
+                <td className="border border-slate-200 px-3 py-2 font-semibold">معادله نرمال</td>
+                <td className="border border-slate-200 px-3 py-2" dir="ltr"><InlineMath math="\theta = (X^T X)^{-1} X^T y" /></td>
+                <td className="border border-slate-200 px-3 py-2">پاسخ بسته یک‌مرحله‌ای به شرط <InlineMath math="\det(X^T X) \neq 0" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 className="text-xl font-bold text-stone-900 pt-2">
+          ۲. مقایسه Gradient Descent و Normal Equation
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse border border-slate-200 rounded-lg overflow-hidden">
+            <thead className="bg-slate-100 text-slate-800">
+              <tr>
+                <th className="border border-slate-200 px-3 py-2 text-right">معیار</th>
+                <th className="border border-slate-200 px-3 py-2 text-right">Gradient Descent</th>
+                <th className="border border-slate-200 px-3 py-2 text-right">Normal Equation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td className="border border-slate-200 px-3 py-1.5 font-semibold">نیاز به <InlineMath math="\alpha" /> و تکرار</td><td className="border border-slate-200 px-3 py-1.5">بله (انتخاب <InlineMath math="\alpha" /> و حلقه تکرار)</td><td className="border border-slate-200 px-3 py-1.5">خیر (یک مرحله مستقیم)</td></tr>
+              <tr><td className="border border-slate-200 px-3 py-1.5 font-semibold">نیاز به Feature Scaling</td><td className="border border-slate-200 px-3 py-1.5">بله (به‌ویژه در چندجمله‌ای)</td><td className="border border-slate-200 px-3 py-1.5">خیر</td></tr>
+              <tr><td className="border border-slate-200 px-3 py-1.5 font-semibold">تعداد ویژگی‌های زیاد (<InlineMath math="n &gt; 10{,}000" />)</td><td className="border border-slate-200 px-3 py-1.5">بسیار سریع و کارآمد</td><td className="border border-slate-200 px-3 py-1.5">بسیار کند به علت پیچیدگی <InlineMath math="O(n^3)" /> معکوس</td></tr>
+              <tr><td className="border border-slate-200 px-3 py-1.5 font-semibold">اگر <InlineMath math="X^T X" /> تکین باشد</td><td className="border border-slate-200 px-3 py-1.5">همچنان کار می‌کند</td><td className="border border-slate-200 px-3 py-1.5">وارون مستقیم تعریف نمی‌شود (نیازمند حذف ویژگی تکراری / شبه‌معکوس)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <CheatSheetCardDeck
+          cards={[
+            {
+              id: 'mn-1',
+              category: 'نمادگذاری',
+              title: 'خواندن اندیس x_j^(i)',
+              summary: 'بالانویس (i) شماره سطر/نمونه است (هرگز توان نیست) و زیرنویس j شماره ستون/ویژگی است.',
+            },
+            {
+              id: 'mn-2',
+              category: 'مقیاس‌بندی',
+              title: 'دام امتحانی در استنتاج و چندجمله‌ای',
+              summary: 'در پیش‌بینی داده جدید حتماً از μⱼ و sⱼ محاسبه‌شده روی داده آموزش استفاده کنید؛ در رگرسیون چندجمله‌ای ابتدا توان‌ها را بسازید و بعد هر ستون را جداگانه Scale کنید.',
+            },
+            {
+              id: 'mn-3',
+              category: 'جبر ماتریسی',
+              title: 'قوانین ترانهاده و گرادیان ماتریسی',
+              formula: '(AB)^T = B^T A^T, \\qquad \\nabla_\\theta (b^T \\theta) = b, \\qquad \\nabla_\\theta (\\theta^T A \\theta) = 2A\\theta \\;(A=A^T)',
+              summary: 'پایه اثبات معادله نرمال و صفر قرار دادن گرادیان XᵀXθ - Xᵀy = 0.',
+            },
+            {
+              id: 'mn-4',
+              category: 'تکینگی',
+              title: 'دو علت معکوس‌ناپذیر شدن XᵀX',
+              summary: '۱) هم‌خطی چندگانه (ویژگی‌های تکراری یا وابسته خطی مثل متر و فوت)؛ ۲) تعداد ویژگی‌ها بیشتر یا مساوی نمونه‌ها (n ≥ m).',
+            },
+          ]}
+        />
+      </div>
+    ),
+    summaryPoints: [
+      <>قرارداد <InlineMath math="x_0=1" /> فرضیه خطی را به ضرب داخلی <InlineMath math="h_\theta(x)=\theta^T x" /> و هزینه را به شکل ماتریسی <InlineMath math="\frac{1}{2m}(X\theta-y)^T(X\theta-y)" /> تبدیل می‌کند.</>,
+      <>Feature Scaling با <InlineMath math="\mu_j, s_j" /> آموزش سرعت Gradient Descent را متحول می‌کند، اما Normal Equation با پیچیدگی <InlineMath math="O(n^3)" /> نیاز به Scaling و نرخ یادگیری ندارد.</>,
     ],
   },
 ];

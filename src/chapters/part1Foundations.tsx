@@ -1,6 +1,7 @@
 import React from 'react';
 import { Lesson } from './types';
 import { InlineMath, MathBlock } from '../components/MathText';
+import { CheatSheetCardDeck } from '../components/CheatSheetCardDeck';
 import {
   ParadigmComparisonDiagram,
   DatasetAnatomyDiagram,
@@ -267,6 +268,112 @@ export const part1Lessons: Lesson[] = [
       <>در بازخورد مستقیم درستی هر تصمیم فوراً مشخص است، اما در بازخورد غیرمستقیم با مسئله تخصیص اعتبار روبه‌رو هستیم.</>,
       <>یادگیری می‌تواند غیرفعال، فعال (پرسش روی نمونه‌های مبهم) یا از طریق خودبازی (Self-Play) انجام شود.</>,
       <>داده‌های آموزشی باید هم‌توزیع با محیط واقعی باشند تا تغییر توزیع (Distribution Shift) باعث افت عملکرد نشود.</>,
+    ],
+  },
+  {
+    id: 'foundations-cheat-sheet',
+    number: 101,
+    title: 'Cheat Sheet: برگه تقلب جامع مبانی و انواع یادگیری ماشین',
+    groupId: 'foundations',
+    content: () => (
+      <div className="space-y-6 text-stone-800 leading-8">
+        <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-4 text-[15px] text-blue-950 leading-7">
+          <strong>مرور سریع فصل اول (درس‌های ۱ تا ۳):</strong> تمام نمادها، تعاریف پایه، دسته‌بندی پارادایم‌های یادگیری و اصول طراحی سیستم یادگیرنده تام میچل یک‌جا برای مرور شب امتحان.
+        </div>
+
+        <div className="rounded-xl border-2 border-blue-300 bg-white p-5 space-y-2 shadow-xs">
+          <div className="font-bold text-blue-900 text-base">قانون طلایی کل فصل</div>
+          <p className="text-[15px]">
+            برنامه‌نویسی سنتی از <strong>داده + قانون</strong> به <strong>پاسخ</strong> می‌رسد، اما یادگیری ماشین از <strong>داده + پاسخ‌ها</strong> یک <strong>مدل</strong> می‌سازد. هدف نهایی مدل، <strong>تعمیم‌پذیری (Generalization)</strong> روی داده‌های دیده‌نشده است، نه حفظ کردن جدول آموزش!
+          </p>
+        </div>
+
+        <h2 className="text-xl font-bold text-stone-900 pt-2">
+          ۱. جدول نمادها و اجزای پایه مسئله
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse border border-slate-200 rounded-lg overflow-hidden">
+            <thead className="bg-slate-100 text-slate-800">
+              <tr>
+                <th className="border border-slate-200 px-3 py-2 text-right">نماد / اصطلاح</th>
+                <th className="border border-slate-200 px-3 py-2 text-right">معنای دقیق در فصل اول</th>
+                <th className="border border-slate-200 px-3 py-2 text-right">مثال ملموس</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td className="border border-slate-200 px-3 py-1.5 font-semibold"><InlineMath math="m" /></td><td className="border border-slate-200 px-3 py-1.5">تعداد کل نمونه‌ها (سطرهای Dataset)</td><td className="border border-slate-200 px-3 py-1.5">۱۰۰ خانه ثبت‌شده در جدول</td></tr>
+              <tr><td className="border border-slate-200 px-3 py-1.5 font-semibold"><InlineMath math="x" /> و <InlineMath math="x^{(i)}" /></td><td className="border border-slate-200 px-3 py-1.5">ویژگی‌ها (ستون‌های ورودی) و بردار ویژگی‌های نمونه <InlineMath math="i" />-ام</td><td className="border border-slate-200 px-3 py-1.5">متراژ و تعداد اتاق خانه</td></tr>
+              <tr><td className="border border-slate-200 px-3 py-1.5 font-semibold"><InlineMath math="y" /> و <InlineMath math="\hat{y}" /></td><td className="border border-slate-200 px-3 py-1.5">برچسب واقعی (Label) و پیش‌بینی خروجی مدل</td><td className="border border-slate-200 px-3 py-1.5">قیمت واقعی در برابر قیمت تخمینی</td></tr>
+              <tr><td className="border border-slate-200 px-3 py-1.5 font-semibold"><InlineMath math="(T, E, P)" /></td><td className="border border-slate-200 px-3 py-1.5">وظیفه (Task)، تجربه (Experience) و معیار عملکرد (Performance)</td><td className="border border-slate-200 px-3 py-1.5">بازی چکرز، بازی‌های تمرینی، درصد برد</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 className="text-xl font-bold text-stone-900 pt-2">
+          ۲. مقایسه رگرسیون، دسته‌بندی و خوشه‌بندی
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse border border-slate-200 rounded-lg overflow-hidden">
+            <thead className="bg-slate-100 text-slate-800">
+              <tr>
+                <th className="border border-slate-200 px-3 py-2 text-right">نوع مسئله</th>
+                <th className="border border-slate-200 px-3 py-2 text-right">نظارت (برچسب <InlineMath math="y" />)</th>
+                <th className="border border-slate-200 px-3 py-2 text-right">جنس خروجی و هدف هندسی</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td className="border border-slate-200 px-3 py-1.5 font-semibold">رگرسیون (Regression)</td><td className="border border-slate-200 px-3 py-1.5">Supervised (دارای <InlineMath math="y" />)</td><td className="border border-slate-200 px-3 py-1.5">عدد حقیقی پیوسته؛ یافتن خط/منحنی برازش</td></tr>
+              <tr><td className="border border-slate-200 px-3 py-1.5 font-semibold">دسته‌بندی (Classification)</td><td className="border border-slate-200 px-3 py-1.5">Supervised (<InlineMath math="y \in \{0, 1\}" /> یا گسسته)</td><td className="border border-slate-200 px-3 py-1.5">برچسب کلاس گسسته؛ رسم مرز تصمیم در Feature Space</td></tr>
+              <tr><td className="border border-slate-200 px-3 py-1.5 font-semibold">خوشه‌بندی (Clustering)</td><td className="border border-slate-200 px-3 py-1.5">Unsupervised (بدون <InlineMath math="y" />)</td><td className="border border-slate-200 px-3 py-1.5">گروه‌بندی نقاط شبیه در فضای ویژگی بدون برچسب قبلی</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <CheatSheetCardDeck
+          cards={[
+            {
+              id: 'f-1',
+              category: 'تعریف سیستم',
+              title: 'تعریف رسمی تام میچل',
+              formula: '\\text{Learning System} = (T, \\; E, \\; P)',
+              summary: 'عملکرد سیستم در وظیفه T که با معیار P سنجیده می‌شود، باید با افزایش تجربه E بهبود یابد.',
+              examTip: 'در مثال چکرز: T انجام بازی، P درصد بردها، و E بازی‌های تمرینی است.',
+            },
+            {
+              id: 'f-2',
+              category: 'مفاهیم پایه',
+              title: 'تفاوت آموزش (Training) و استنتاج (Inference)',
+              summary: 'در Training الگوریتم یادگیری پارامترهای مدل را از روی داده تنظیم می‌کند؛ در Inference مدل ثابت‌شده برای پیش‌بینی داده جدید استفاده می‌شود.',
+              examTip: 'مدل خروجیِ الگوریتم یادگیری است، نه خودِ الگوریتم.',
+            },
+            {
+              id: 'f-3',
+              category: 'بازخورد و تجربه',
+              title: 'مسئله تخصیص اعتبار (Credit Assignment)',
+              summary: 'در بازخورد غیرمستقیم (مثل برد/باخت در انتهای یک بازی ۴۰ حرکتی)، تشخیص اینکه کدام تصمیم میانی باعث موفقیت یا شکست شده دشوار است.',
+            },
+            {
+              id: 'f-4',
+              category: 'چالش واقعی',
+              title: 'تغییر توزیع (Distribution Shift)',
+              summary: 'تفاوت میان توزیع داده‌های مرحله آموزش (تجربه E) و محیط واقعی ارزیابی (P) باعث افت شدید عملکرد مدل می‌شود.',
+              examTip: 'همیشه تجربه E باید نماینده محیط واقعی عملکرد P باشد.',
+            },
+          ]}
+        />
+
+        <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-4 text-[14px] leading-7 space-y-1">
+          <div className="font-bold text-amber-950">نکات کلیدی فصل اول:</div>
+          <ul className="list-disc pr-5 space-y-1">
+            <li>پنج مکتب یادگیری: استقرایی (Inductive)، پیوندگرا (Connectionist)، بیزی (Bayesian)، تقویتی (Reinforcement) و تکاملی (Evolutionary).</li>
+            <li>سه شیوه گردآوری تجربه: یادگیری غیرفعال (Passive)، یادگیری فعال (Active: ارجاع نمونه‌های مبهم به متخصص) و خودبازی (Self-Play).</li>
+          </ul>
+        </div>
+      </div>
+    ),
+    summaryPoints: [
+      <>چارچوب سه‌تایی <InlineMath math="(T, E, P)" /> یادگیری ماشین را تعریف می‌کند و تجربه E باید هم‌توزیع با محیط آزمون باشد (پرهیز از Distribution Shift).</>,
+      <>یادگیری نظارت‌شده شامل رگرسیون (خروجی پیوسته) و دسته‌بندی (مرز تصمیم بین کلاس‌های گسسته) و یادگیری بدون نظارت شامل خوشه‌بندی است.</>,
     ],
   },
 ];
